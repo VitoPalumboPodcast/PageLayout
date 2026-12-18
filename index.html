@@ -227,7 +227,10 @@ a:focus,button:focus,select:focus,input:focus,summary:focus{outline:3px solid va
 /* Contenuti */
 .mode-simplified .estesa{display:none}
 body:not(.mode-simplified) .semplificata{display:none}
-.content{max-width:var(--content);margin:0 auto}
+.content{max-width:var(--content);margin:0 auto;letter-spacing:var(--letter-spacing,0);word-spacing:var(--word-spacing,0)}
+.syllable-separator::before{content:'·';color:var(--muted)}
+.offline-icons #tbSyllables::after{content:none}
+#readingProfile{max-width:100%;font-size:14px}
 .content h1{
   font-size:1.9rem;margin:.2rem 0 .8rem;display:flex;gap:.6rem;align-items:flex-start;
   /* wrap sicuro: non oltrepassa il fianco destro */
@@ -516,7 +519,7 @@ body:has(#start:not([hidden])) #readingTools>:is(#tbKaraoke,#tbSimplify,#tbRuler
     </button>
     <div id="tbSettingsMenu" class="toolbar-settings-menu" role="menu" data-open="false" hidden>
       <button id="tbManualEditor" class="btn ebtn" role="menuitem"><i class="fa-solid fa-pen"></i> Modifica contenuti</button>
-      <button id="tbImport" class="btn ebtn" role="menuitem"><i class="fa-solid fa-folder-open"></i> Apri file JSON</button>
+      <button id="tbImport" class="btn ebtn" role="menuitem"><i class="fa-solid fa-folder-open"></i> Apri JSON, PDF o Word</button>
       <button id="tbPasteImport" class="btn ebtn" role="menuitem"><i class="fa-solid fa-paste"></i> Incolla JSON</button>
       <button id="tbSaveJson" class="btn ebtn" role="menuitem" disabled><i class="fa-solid fa-floppy-disk"></i> Salva JSON modificabile</button>
       <button id="tbExport" class="btn ebtn" role="menuitem" disabled><i class="fa-solid fa-file-export"></i> Esporta lezione HTML</button>
@@ -552,6 +555,13 @@ body:has(#start:not([hidden])) #readingTools>:is(#tbKaraoke,#tbSimplify,#tbRuler
   </div>
   <button type="button" class="btn" id="moreTools" aria-expanded="false" aria-controls="readingTools">Strumenti</button>
   <div id="readingTools">
+  <select id="readingProfile" class="btn" aria-label="Profilo di lettura">
+    <option value="custom">Lettura personalizzata</option>
+    <option value="clear">DSA · leggibilità</option>
+    <option value="focus">ADHD · attenzione</option>
+    <option value="predictable">Struttura prevedibile</option>
+    <option value="essential">Testo essenziale</option>
+  </select>
   <button id="tbFontMinus" class="btn ebtn" title="A−"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
   <button id="tbFontPlus"  class="btn ebtn" title="A+"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
   <button id="tbSpacing"   class="btn ebtn" title="Spaziatura"><i class="fa-solid fa-arrows-up-down"></i></button>
@@ -564,6 +574,7 @@ body:has(#start:not([hidden])) #readingTools>:is(#tbKaraoke,#tbSimplify,#tbRuler
   <button id="tbCaps"      class="btn tbtn" aria-pressed="false" title="MAIUSCOLO"><i class="fa-solid fa-a"></i></button>
   <button id="tbRuler"     class="btn tbtn" aria-pressed="false" title="Righello (R)"><i class="fa-solid fa-ruler-horizontal"></i></button>
   <button id="tbSimplify"  class="btn tbtn" aria-pressed="false" title="Semplifica (S)"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+  <button id="tbSyllables" class="btn tbtn" aria-pressed="false" title="Divisione indicativa in sillabe">Sillabe</button>
   <button id="tbKaraoke"   class="btn tbtn" aria-pressed="false" title="Karaoke One-Click (K)"><i class="fa-solid fa-highlighter"></i></button>
   <span class="sep"></span>
   <!-- TTS: Leggi (senza karaoke), Pausa, Stop + Voce + Velocità -->
@@ -598,7 +609,7 @@ body:has(#start:not([hidden])) #readingTools>:is(#tbKaraoke,#tbSimplify,#tbRuler
     <p>Scrivi il testo, affianca una versione semplificata e aggiungi domande con suggerimenti. Puoi cominciare anche solo dal titolo.</p>
     <div class="start-actions">
       <button class="btn" id="createLesson">Scrivi una lezione</button>
-      <button class="btn" id="openLesson">Apri file JSON</button>
+      <button class="btn" id="openLesson">Apri JSON, PDF o Word</button>
       <button class="btn" id="pasteLesson">Incolla JSON</button>
     </div>
   </div>
@@ -937,7 +948,7 @@ flowchart TD
   </form>
 </dialog>
 
-<input id="contentFile" type="file" accept=".json,application/json" hidden>
+<input id="contentFile" type="file" accept=".json,.pdf,.docx,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 <script type="application/json" id="lessonData"></script>
 <script id="reader">
 // L'esportazione usa solo il modello originale, senza risposte, credenziali o modifiche transitorie.
@@ -961,7 +972,7 @@ const app=$('#appRoot');
 const PREF='layoutInclusivo:template:senzaSidebar:v3';
 const state=Object.assign({
   font:18,line:1.7,width:72,contrast:false,caps:false,
-  simplified:false,bgIndex:0,fontIndex:0,
+  simplified:false,bgIndex:0,fontIndex:0,syllables:false,letterSpacing:0,wordSpacing:0,
   rate:1.0,voiceURI:'',karaoke:false,ruler:false,showDoc:false,
   savedStepId:'orientamento'
 }, readPrefs());
@@ -987,6 +998,8 @@ function applyPrefs(){
   document.documentElement.style.setProperty('--font-size',state.font+'px');
   document.documentElement.style.setProperty('--line',state.line);
   document.documentElement.style.setProperty('--content',state.width+'ch');
+  document.documentElement.style.setProperty('--letter-spacing',state.letterSpacing+'em');
+  document.documentElement.style.setProperty('--word-spacing',state.wordSpacing+'em');
   document.body.classList.toggle('contrast-high',!!state.contrast);
   document.body.classList.toggle('caps-on',!!state.caps);
   document.body.classList.toggle('mode-simplified',!!state.simplified);
@@ -1009,10 +1022,65 @@ function applyPrefs(){
   $('#tbCaps').setAttribute('aria-pressed', String(!!state.caps));
   $('#tbRuler').setAttribute('aria-pressed', String(!!state.ruler));
   $('#tbSimplify').setAttribute('aria-pressed', String(!!state.simplified));
+  $('#tbSyllables').setAttribute('aria-pressed',String(!!state.syllables));
   $('#tbKaraoke').setAttribute('aria-pressed', String(!!state.karaoke));
   $('#tbDoc').setAttribute('aria-pressed', String(!!state.showDoc));
 
   save();
+}
+
+const readingProfiles={
+  clear:{font:20,line:2.1,width:60,fontIndex:1,letterSpacing:.035,wordSpacing:.08,bgIndex:0,simplified:false,ruler:false},
+  focus:{font:20,line:1.9,width:60,fontIndex:0,letterSpacing:0,wordSpacing:0,bgIndex:0,simplified:true,ruler:true},
+  predictable:{font:18,line:1.9,width:72,fontIndex:0,letterSpacing:0,wordSpacing:0,bgIndex:2,simplified:false,ruler:false},
+  essential:{font:22,line:2.1,width:60,fontIndex:2,letterSpacing:.02,wordSpacing:.05,bgIndex:0,simplified:true,ruler:false}
+};
+$('#readingProfile').addEventListener('change',event=>{
+  const preset=readingProfiles[event.target.value];
+  if(preset){
+    Object.assign(state,preset);
+    state.karaoke=false;
+    stopTTS(true);
+    applyPrefs();
+  }
+});
+
+let hyphenatorPromise;
+async function updateSyllables(){
+  const words=$$('#content .word');
+  if(!state.syllables){
+    words.forEach(word=>{
+      if(word.querySelector('.syllable-separator'))word.textContent=word.textContent;
+    });
+    return;
+  }
+  try{
+    hyphenatorPromise||=import('https://cdn.jsdelivr.net/npm/hyphen@1.14.1/it/+esm').then(module=>module.default.hyphenateSync).catch(error=>{hyphenatorPromise=null;throw error;});
+    const hyphenate=await hyphenatorPromise;
+    if(!state.syllables)return;
+    words.forEach(word=>{
+      if(!word.isConnected||word.querySelector('.syllable-separator'))return;
+      const original=word.textContent;
+      if(!/^\p{L}{4,}[.,!?;:]?$/u.test(original))return;
+      const parts=hyphenate(original,{hyphenChar:'\u00ad',minWordLength:4}).split('\u00ad');
+      if(parts.length<2)return;
+      const fragment=document.createDocumentFragment();
+      parts.forEach((part,index)=>{
+        if(index){
+          const separator=document.createElement('span');
+          separator.className='syllable-separator';
+          separator.setAttribute('aria-hidden','true');
+          fragment.append(separator);
+        }
+        fragment.append(document.createTextNode(part));
+      });
+      word.replaceChildren(fragment);
+    });
+  }catch{
+    state.syllables=false;
+    applyPrefs();
+    announce('Divisione in sillabe non disponibile. Riprova con la connessione attiva.');
+  }
 }
 function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
 
@@ -2483,6 +2551,7 @@ $('#tbContrast').addEventListener('click',()=>{state.contrast=!state.contrast;ap
 $('#tbCaps').addEventListener('click',()=>{state.caps=!state.caps;applyPrefs();});
 $('#tbRuler').addEventListener('click',()=>{state.ruler=!state.ruler;applyPrefs();});
 $('#tbSimplify').addEventListener('click',()=>{state.simplified=!state.simplified;applyPrefs();});
+$('#tbSyllables').addEventListener('click',()=>{state.syllables=!state.syllables;applyPrefs();updateSyllables();});
 $('#tbDoc').addEventListener('click',()=>{state.showDoc=!state.showDoc;applyPrefs();});
 
 // Karaoke toggle: se ON e non sta parlando, avvia; se OFF, ferma
@@ -2959,8 +3028,13 @@ document.addEventListener('click',e=>{
     manualPlaceholderEditors.clear();
     if(manualPlaceholderList){
       manualPlaceholderList.innerHTML='';
-      if(initialPlaceholderDescriptors.length){
-        initialPlaceholderDescriptors.forEach((info,idx)=>{
+      const descriptors=[...initialPlaceholderDescriptors];
+      const known=new Set(descriptors.map(info=>info.key));
+      for(const key of Object.keys(lastIngestedData?.placeholders||{})){
+        if(/^MODULO_\d+_/.test(key)&&!known.has(key))descriptors.push({key,hint:''});
+      }
+      if(descriptors.length){
+        descriptors.forEach((info,idx)=>{
           const details=document.createElement('details');
           details.className='manual-placeholder-item';
           if(idx<2) details.open=true;
@@ -3298,7 +3372,8 @@ document.addEventListener('click',e=>{
   function openManualEditor(triggerBtn){
     if(!manualEditorDialog) return;
     manualEditorLastFocus = triggerBtn || document.activeElement || null;
-    if(!manualEditorReady) buildManualEditor();
+    manualEditorReady=false;
+    buildManualEditor();
     populateManualEditor();
     if(typeof manualEditorDialog.showModal==='function'){
       manualEditorDialog.removeAttribute('hidden');
@@ -3434,6 +3509,7 @@ document.addEventListener('click',e=>{
 
     const mermaid=manualMermaidTextarea?.value.trim();
     if(mermaid) payload.mermaid=mermaid;
+    if(lastIngestedData?.extraDiagrams?.length)payload.extraDiagrams=lastIngestedData.extraDiagrams;
 
     const glossary=collectGlossaryPayload();
     if(glossary.length) payload.glossario=glossary;
@@ -3757,8 +3833,7 @@ document.addEventListener('click',e=>{
       if(wrapper.hidden) wrapper.hidden = false;
     }
   });
-  async function drawDiagram(source,preview){
-    const target=$('#mermaidMap');
+  async function drawDiagram(source,preview,target=$('#mermaidMap')){
     if(!source) return;
     if(preview?.startsWith('data:image/svg+xml,')){
       const image=new Image();
@@ -3775,6 +3850,25 @@ document.addEventListener('click',e=>{
       target.innerHTML=svg;
     }catch{
       target.textContent='Diagramma non disponibile. Controlla la sintassi Mermaid.\n'+source;
+    }
+  }
+  async function drawLessonDiagrams(data,preview){
+    const sources=[...(data.mermaid?[{title:'',source:data.mermaid}]:[]),...(data.extraDiagrams||[])];
+    const first=$('#mermaidMap');
+    const previews=Array.isArray(preview)?preview:[preview];
+    for(let i=0;i<sources.length;i++){
+      if(!first.isConnected)return;
+      const item=sources[i];
+      let target=first;
+      if(i){
+        const heading=document.createElement('h3');
+        heading.textContent=item.title||'Mappa '+(i+1);
+        target=document.createElement('div');
+        target.className='mermaid';
+        target.dataset.extraDiagram=String(i);
+        first.parentElement.append(heading,target);
+      }
+      await drawDiagram(item.source,previews[i],target);
     }
   }
   let diagramSeq=0;
@@ -3807,6 +3901,47 @@ document.addEventListener('click',e=>{
   function normalizeLesson(input){
     if(!record(input))throw new Error('Il file deve contenere una lezione JSON.');
     const data=JSON.parse(JSON.stringify(input));
+    if(filled(data.title)&&record(data.placeholders)&&record(data.sectionTitles)&&!data.placeholders.TITOLO_ARGOMENTO){
+      const sections=Object.entries(data.placeholders).filter(([key])=>!['quiz','glossario'].includes(key));
+      const media=data.image||{};
+      const imageMarkup=(image)=>{
+        if(!record(image))return '';
+        const src=image.inlineSvg?'data:image/svg+xml,'+encodeURIComponent(image.inlineSvg):image.src;
+        if(!src||!isSafeUrl(src,{allowDataImage:true}))return '';
+        const caption=escapeHTML(image.caption||'Illustrazione della lezione');
+        return '<figure><img src="'+escapeHTML(src)+'" alt="'+caption+'"><figcaption>'+caption+'</figcaption></figure>';
+      };
+      const ph={TITOLO_ARGOMENTO:data.title};
+      if(filled(data.subtitle))ph.UTILITÀ_IN_2_RIGHE=data.subtitle;
+      let index=0;
+      const usedMedia=new Set();
+      for(const [key,value] of sections){
+        const prefix='MODULO_'+(++index)+'_';
+        const standard=typeof value==='string'?value:value?.standard||value?.simplified;
+        const simplified=typeof value==='string'?value:value?.simplified||standard;
+        if(!filled(standard)||!filled(simplified))throw new Error('La sezione '+key+' non contiene testo valido.');
+        const illustration=imageMarkup(media[key]);
+        if(illustration)usedMedia.add(key);
+        ph[prefix+'TITOLO']=data.sectionTitles[key]||key;
+        ph[prefix+'DEFINIZIONE']=standard+illustration;
+        ph[prefix+'RISCRITTURA_SEMPLICE']=simplified+illustration;
+      }
+      for(const [key,image] of Object.entries(media)){
+        if(usedMedia.has(key))continue;
+        const illustration=imageMarkup(image);
+        if(!illustration)continue;
+        const prefix='MODULO_'+(++index)+'_';
+        ph[prefix+'TITOLO']=image.caption||'Illustrazione';
+        ph[prefix+'DEFINIZIONE']=illustration;
+      }
+      const maps=Object.entries(record(data.mermaid)?data.mermaid:{}).filter(([,source])=>filled(source));
+      return normalizeLesson({
+        placeholders:ph,mermaid:maps[0]?.[1],
+        extraDiagrams:maps.slice(1).map(([key,source])=>({title:data.sectionTitles[key]||key,source})),
+        glossario:data.glossario||[],
+        quiz:(data.quiz||[]).map(q=>({q:q.question,choices:q.options,correct:q.answer,hint:q.hint,explain:q.explain}))
+      });
+    }
     if('titolo' in data && !data.placeholders){
       const {titolo,descrizione,obiettivi,prerequisiti,sezioni=[],immagine,attivita={}}=data;
       if(!Array.isArray(sezioni)||!sezioni.every(record)||!record(attivita))
@@ -3836,6 +3971,8 @@ document.addEventListener('click',e=>{
       if(data[field]!=null&&!record(data[field]))throw new Error('Controlla il blocco '+field+'.');
     }
     if(data.mermaid!=null && typeof data.mermaid!=='string')throw new Error('La mappa Mermaid deve essere un testo.');
+    if(data.extraDiagrams!=null&&(!Array.isArray(data.extraDiagrams)||!data.extraDiagrams.every(item=>record(item)&&filled(item.source)&&typeof item.title==='string')))
+      throw new Error('Le mappe aggiuntive devono avere titolo e codice Mermaid.');
     if(Object.values(data.sectionTitles||{}).some(v=>typeof v!=='string'))
       throw new Error('I titoli delle sezioni devono essere testi.');
     if(data.image){
@@ -3878,7 +4015,7 @@ document.addEventListener('click',e=>{
     showSection('immagine',data.image?.src||data.image?.inlineSvg);
     showSection('quiz',data.quiz.length);
     showSection('glossario',data.glossario.length);
-    showSection('schema',filled(data.mermaid));
+    showSection('schema',filled(data.mermaid)||data.extraDiagrams?.length);
     showSection('primer',ph.DEFINIZIONE_OPERATIVA||ph.ESEMPIO_PULITO);
     showSection('attivita',ph.STEP_A&&ph.STEP_B&&ph.STEP_C);
     showSection('docente',Object.keys(ph).some(k=>/^(CRITERIO_|VARIANTE_)/.test(k)&&ph[k]));
@@ -3938,6 +4075,7 @@ document.addEventListener('click',e=>{
     if(unsaved&&!editing&&!confirm('Aprendo un’altra lezione perderai le modifiche non salvate. Continuare?')){
       throw new Error('Apertura annullata. Salva il JSON della lezione corrente.');
     }
+    ++fileImportSequence;
     unsaved=false;
     stopTTS(true);
     hideKwPopover();
@@ -3959,6 +4097,7 @@ document.addEventListener('click',e=>{
     annotateKeywordWords();
     renderQuizList();
     if(quizData.length)setActiveQuestion(0,false);
+    updateSyllables();
     $('#start').hidden=true;
     app.hidden=false;
     $('#tbExport').disabled=$('#tbSaveJson').disabled=false;
@@ -3966,12 +4105,52 @@ document.addEventListener('click',e=>{
     STEPS=stepOrder.filter(id=>!document.getElementById(id).hidden);
     setStepById('orientamento');
     STEPS.forEach(id=>obs.observe(document.getElementById(id)));
-    diagramReady=drawDiagram(data.mermaid,preview);
+    diagramReady=drawLessonDiagrams(data,preview);
     window.scrollTo(0,0);
     announce('Lezione aperta. '+document.title);
   }
   window.ingestData=ingestData;
 
+  let mammothPromise;
+  let fileImportSequence=0;
+  function loadMammoth(){
+    if(window.mammoth)return Promise.resolve(window.mammoth);
+    mammothPromise||=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdn.jsdelivr.net/npm/mammoth@1.12.0/mammoth.browser.min.js';
+      script.onload=()=>resolve(window.mammoth);
+      script.onerror=()=>{mammothPromise=null;script.remove();reject(new Error('Impossibile caricare il lettore Word.'));};
+      document.head.append(script);
+    });
+    return mammothPromise;
+  }
+  async function readLessonFile(file){
+    const extension=file.name.split('.').pop().toLowerCase();
+    if(extension==='json')return JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+    const title=file.name.replace(/\.[^.]+$/,'');
+    let sections=[];
+    if(extension==='docx'){
+      const mammoth=await loadMammoth();
+      const result=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});
+      if(!toPlainText(result.value).trim())throw new Error('Il documento Word non contiene testo leggibile.');
+      sections=[{titolo:'Contenuto del documento',testo:result.value}];
+    }else if(extension==='pdf'){
+      const root='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/build/';
+      const pdfjs=await import(root+'pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc=root+'pdf.worker.min.mjs';
+      const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+      try{
+        for(let i=1;i<=pdf.numPages;i++){
+          const page=await pdf.getPage(i);
+          const text=await page.getTextContent();
+          const lines=text.items.map(item=>'str' in item?item.str+(item.hasEOL?'\n':' '):'').join('').trim();
+          if(lines)sections.push({titolo:'Pagina '+i,testo:'<p>'+escapeHTML(lines).replace(/\n+/g,'<br>')+'</p>'});
+        }
+      }finally{await pdf.destroy();}
+      if(!sections.length)throw new Error('Questo PDF non contiene testo selezionabile. Per le scansioni è necessaria una versione con OCR.');
+    }else throw new Error('Scegli un file JSON, PDF o DOCX.');
+    return {titolo:title,sezioni:sections};
+  }
 
   // --- Toolbar: aggiungi pulsanti Import/Incolla/Export in modo non intrusivo ---
   function ensureToolbarButtons(){
@@ -4068,11 +4247,14 @@ document.addEventListener('click',e=>{
     if(file && !file.dataset.listenerAttached){
       file.addEventListener('change', async (e)=>{
         const f=e.target.files?.[0]; if(!f) return;
+        const token=++fileImportSequence;
         try{
-          const data = JSON.parse((await f.text()).replace(/^\uFEFF/,''));
+          announce('Lettura del file in corso.');
+          const data=await readLessonFile(f);
+          if(token!==fileImportSequence)return;
           ingestData(data);
           (window.announce||console.log)('Contenuti importati.');
-        }catch(err){alert(err instanceof SyntaxError?'JSON non valido. Controlla la sintassi.':err.message);}
+        }catch(err){if(token===fileImportSequence)alert(err instanceof SyntaxError?'JSON non valido. Controlla la sintassi.':err.message);}
         finally{ e.target.value=''; }
       });
       file.dataset.listenerAttached='true';
@@ -4112,9 +4294,12 @@ document.addEventListener('click',e=>{
       const lesson=lastIngestedData;
       await diagramReady;
       if(lesson!==lastIngestedData)return;
-      const svg=$('#mermaidMap svg');
-      const preview=svg?'data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)):
-        $('#mermaidMap img')?.src;
+      const previews=[$('#mermaidMap'),...$$('[data-extra-diagram]')].map(target=>{
+        const svg=target.querySelector('svg');
+        return svg?'data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)):
+          target.querySelector('img')?.src||null;
+      });
+      const preview=previews.length===1?previews[0]:previews;
       const root=template.cloneNode(true);
       root.querySelector('#examplesData')?.remove();
       root.querySelector('#lessonData').textContent=JSON.stringify({lesson,preview}).replaceAll('<','\\u003c');
@@ -4127,6 +4312,7 @@ document.addEventListener('click',e=>{
       closeMenu(true);
       if(unsaved&&!confirm('Aprendo una nuova lezione perderai le modifiche non salvate. Continuare?'))return;
       unsaved=false;
+      ++fileImportSequence;
       stopTTS(true);
       lastIngestedData=null;
       app.hidden=true;

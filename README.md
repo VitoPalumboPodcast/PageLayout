@@ -13,6 +13,8 @@ Apri `index.html` su GitHub Pages o usa la copia portatile. Nella pagina inizial
 
 **Scarica modello JSON** fornisce una lezione completa e modificabile sulle emozioni. **Scarica esempio di storia** fornisce una lezione con quiz e mappa. Il file `modello-import.json` nel repository descrive i campi del formato esteso. Il titolo si trova in `placeholders.TITOLO_ARGOMENTO`. I blocchi facoltativi comprendono `sectionTitles`, `sectionIcons`, `image`, `mermaid`, `glossario` e `quiz`.
 
+**Apri JSON, PDF o Word** carica anche i documenti DOCX e i PDF con testo selezionabile. Il testo viene estratto nel browser, senza inviarlo a un servizio di conversione. I PDF scansionati richiedono un OCR preliminare. Il formato JSON di LeggoChiaro viene convertito in moduli PageLayout, con le due versioni del testo, le immagini, i quiz, il glossario e le mappe. Le attività specifiche di ciascun editor possono assumere una forma diversa dopo la conversione.
+
 Si può usare anche il formato breve dell'articolo su vitopalumbo.it. Per provarlo scegli **Incolla JSON** e usa questo esempio.
 
 ```json
@@ -36,6 +38,8 @@ Si può usare anche il formato breve dell'articolo su vitopalumbo.it. Per provar
 Per ogni domanda servono almeno due opzioni. Il valore di `correct` è la posizione della risposta giusta contando da zero. L'importazione converte il formato breve in quello esteso. La sequenza dell'attività guidata usa tre passaggi e due suggerimenti. L'editor visuale offre tre moduli di testo.
 
 ## Lettura e risorse esterne
+
+I profili di lettura impostano grandezza del testo, carattere, larghezza e spaziatura. Sono punti di partenza modificabili. **Sillabe** mostra i punti di divisione tipografica con le regole italiane della libreria [hyphen](https://github.com/ytiurin/hyphen). Si tratta di un supporto indicativo alla lettura. Il testo usato dalla sintesi vocale rimane integro.
 
 Su smartphone apri **Strumenti** per cambiare caratteri, spaziatura, contrasto e voce. La sintesi vocale sceglie una voce italiana del dispositivo quando disponibile. La voce italiana integrata usa [Spellophone](https://spellophone.spellingcreator.org/) (eSpeak NG, GPL-3.0-or-later) anche per il karaoke. Il motore e il dizionario vengono caricati via CDN, mentre il testo è elaborato nel browser. La voce integrata è sintetica e non richiede una chiave API. Le voci OpenAI sono facoltative e richiedono una chiave personale. Il loro uso invia il testo al servizio e può generare costi. Evita di salvare chiavi su dispositivi condivisi.
 
