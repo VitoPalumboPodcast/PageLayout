@@ -37,7 +37,7 @@ Per ogni domanda servono almeno due opzioni. Il valore di `correct` è la posizi
 
 ## Lettura e risorse esterne
 
-Su smartphone apri **Strumenti** per cambiare caratteri, spaziatura, contrasto e voce. La sintesi iniziale usa le voci del browser o del dispositivo. La pronuncia e l'evidenziazione parola per parola dipendono dalle voci installate. Le voci OpenAI sono facoltative e richiedono una chiave personale. Il loro uso invia il testo al servizio e può generare costi. Evita di salvare chiavi su dispositivi condivisi.
+Su smartphone apri **Strumenti** per cambiare caratteri, spaziatura, contrasto e voce. La sintesi vocale sceglie una voce italiana del dispositivo quando disponibile. La voce italiana integrata usa [Spellophone](https://spellophone.spellingcreator.org/) (eSpeak NG, GPL-3.0-or-later) anche per il karaoke. Il motore e il dizionario vengono caricati via CDN, mentre il testo è elaborato nel browser. La voce integrata è sintetica e non richiede una chiave API. Le voci OpenAI sono facoltative e richiedono una chiave personale. Il loro uso invia il testo al servizio e può generare costi. Evita di salvare chiavi su dispositivi condivisi.
 
 La generazione di una nuova mappa richiede la libreria Mermaid. L'HTML esportato incorpora una copia del diagramma già disegnato. Immagini esterne, librerie, font e servizi online possono richiedere rete. Per le immagini incorporate è possibile usare `image.inlineSvg` e un testo alternativo in `image.inlineAlt`.
 

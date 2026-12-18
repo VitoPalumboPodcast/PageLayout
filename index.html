@@ -1034,12 +1034,8 @@ document.addEventListener('pointermove',e=>{
    ========================================================= */
 const EXCLUDE_WRAP='script,style,code,pre,.mermaid,.kw-pop,button,.btn,[role="button"],input,select,textarea,.choice-list,.concept-icon';
 function assignUtteranceVoice(target, voice){
-  if(!target || !voice) return;
-  try{
-    target.voice=voice;
-  }catch(err){
-    console.warn('Impossibile applicare la voce sintetica selezionata. Uso la voce predefinita del browser.', err);
-  }
+  target.voice=voice;
+  target.lang=voice.lang;
 }
 const PLACEHOLDER_REGEX=/\[[\p{L}0-9_]+(?::[^\]]*)?\]/u;
 const PLACEHOLDER_OPEN_REGEX=/\[[\p{L}0-9_]+(?::[^\]]*)?$/u;
@@ -1261,7 +1257,8 @@ let remotePaused=false;
 
 function encodeLocalVoiceValue(uri=''){ return uri?`${LOCAL_VOICE_PREFIX}${uri}`:''; }
 function encodeOnlineVoiceValue(id=''){ return id?`${ONLINE_VOICE_PREFIX}${id}`:''; }
-function ensureVoiceValue(value=''){ if(!value) return ''; if(value.startsWith(LOCAL_VOICE_PREFIX)||value.startsWith(ONLINE_VOICE_PREFIX)) return value; return encodeLocalVoiceValue(value); }
+const ITALIAN_FALLBACK_VALUE='italian::integrated';
+function ensureVoiceValue(value=''){ if(!value) return ''; if(value===ITALIAN_FALLBACK_VALUE||value.startsWith(LOCAL_VOICE_PREFIX)||value.startsWith(ONLINE_VOICE_PREFIX)) return value; return encodeLocalVoiceValue(value); }
 function getVoiceEntry(value=''){ return voiceSelectionIndex.get(value)||null; }
 function getOnlineVoiceConfigById(id=''){ return ONLINE_TTS_VOICES.find(v=>v.id===id)||null; }
 function getPreferredLocalVoiceEntry(){
@@ -1281,35 +1278,87 @@ function applyFallbackVoiceSelection(entry){
   }
   return entry;
 }
-async function playOnlineSpeech(text, voiceEntry, {onstart,onend,onerror}={}){
+// Spellophone (eSpeak NG, GPL-3.0-or-later) genera l'audio nel browser.
+// Il CDN serve il motore e il dizionario italiano, senza ricevere il testo della lezione.
+const ITALIAN_ENGINE_ROOT='https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/';
+let italianEnginePromise;
+function loadItalianEngine(){
+  if(!italianEnginePromise){
+    italianEnginePromise=import(ITALIAN_ENGINE_ROOT+'dist/browser.js').then(async module=>{
+      const engine=await module.createEspeak({
+        dataUrl:ITALIAN_ENGINE_ROOT+'espeak-ng-data/',
+        wasmUrl:ITALIAN_ENGINE_ROOT+'wasm/espeak-ng.wasm',
+        languages:['it']
+      });
+      return {engine,encodeWav:module.encodeWav};
+    }).catch(error=>{
+      italianEnginePromise=null;
+      throw error;
+    });
+  }
+  return italianEnginePromise;
+}
+const integratedItalianProvider={
+  async synthesize({text,signal}){
+    const {engine,encodeWav}=await loadItalianEngine();
+    if(signal.aborted)throw new DOMException('Lettura annullata','AbortError');
+    const rate=Math.round(155*(state.rate||1));
+    const result=engine.synthesize(text,{voice:'it',rate});
+    const wav=encodeWav(result.samples,result.sampleRate);
+    const url=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));
+    const audio=new Audio(url);
+    return {audio,events:result.events,cleanup:()=>URL.revokeObjectURL(url)};
+  }
+};
+async function playOnlineSpeech(text, voiceEntry, {onstart,onend,onerror,onboundary}={}){
   if(!voiceEntry) throw new Error('Voce online non configurata');
-  const provider=ONLINE_TTS_PROVIDERS[voiceEntry.provider];
+  const provider=voiceEntry.provider==='integrated-it'?integratedItalianProvider:ONLINE_TTS_PROVIDERS[voiceEntry.provider];
   if(!provider || typeof provider.synthesize!=='function') throw new Error('Provider TTS non supportato');
   stopRemotePlayback();
   const controller=new AbortController();
   currentRemoteAbort=controller;
   try{
-    const {audio, cleanup}=await provider.synthesize({voice:voiceEntry,text,signal:controller.signal});
+    const {audio,cleanup,events}=await provider.synthesize({voice:voiceEntry,text,signal:controller.signal});
     if(controller.signal.aborted){
       cleanup?.();
       throw new DOMException('Riproduzione annullata','AbortError');
     }
     currentRemoteAudio=audio;
-    remoteCleanup=typeof cleanup==='function'?cleanup:()=>{};
+    let frame=0;
+    remoteCleanup=()=>{
+      cancelAnimationFrame(frame);
+      cleanup?.();
+    };
     remotePaused=false;
+    if(onboundary&&events){
+      const words=events.filter(event=>event.type==='word');
+      let next=0;
+      const highlight=()=>{
+        if(controller.signal.aborted)return;
+        const time=audio.currentTime*1000;
+        while(next<words.length&&words[next].audioPosition<=time){
+          onboundary(Math.max(0,words[next++].textPosition-1));
+        }
+        frame=requestAnimationFrame(highlight);
+      };
+      frame=requestAnimationFrame(highlight);
+    }
     audio.addEventListener('ended',()=>{
+      if(controller.signal.aborted)return;
       stopRemotePlayback();
       onend?.();
     },{once:true});
     audio.addEventListener('error',event=>{
+      if(controller.signal.aborted)return;
       stopRemotePlayback();
       onerror?.(event);
     },{once:true});
-    onstart?.();
     await audio.play();
+    if(!controller.signal.aborted)onstart?.();
     return audio;
   }catch(err){
-    if(err?.name!=='AbortError') stopRemotePlayback();
+    if(controller.signal.aborted)throw new DOMException('Riproduzione annullata','AbortError');
+    if(currentRemoteAbort===controller)stopRemotePlayback();
     throw err;
   }
 }
@@ -1376,7 +1425,7 @@ function updateVoiceAvailabilityMessage(){
   if(!status) return;
   const hasLibrary=voiceLibraryEntries.length>0;
   if(!voiceStats.italian && !hasLibrary){
-    status.textContent='Il browser non ha elencato voci italiane. Prova la voce predefinita del dispositivo.';
+    status.textContent='Il browser non ha elencato voci italiane. Puoi usare la voce italiana integrata senza chiave API.';
     return;
   }
   const parts=[];
@@ -1671,11 +1720,7 @@ function scoreVoice(v){
   return score;
 }
 function isItalianVoice(v){
-  if(!v) return false;
-  if(isItalianLangTag(v.lang||'')) return true;
-  const name=`${v.name||''} ${v.voiceURI||''}`.toLowerCase();
-  if(ITALIAN_NAME_HINTS.some(re=>re.test(name))) return true;
-  return ITALIAN_COMMON_NAMES.some(common=>name.includes(common));
+  return !!v&&isItalianLangTag(v.lang||'');
 }
 function setupVoices(){
   voices=synth?.getVoices()||[];
@@ -1705,18 +1750,6 @@ function renderVoiceOptions(){
   });
   lastSortedVoices=sorted;
   const hasRemote=hasOpenAiCredentials() && ONLINE_TTS_VOICES.length>0;
-  if(!synth && !hasRemote){
-    const o=document.createElement('option');
-    o.textContent='Nessuna voce disponibile';
-    o.disabled=true; o.selected=true; o.value='';
-    sel.appendChild(o);
-    sel.disabled=true;
-    voiceStats={italian:0,italianOnline:0};
-    updateVoiceAvailabilityMessage();
-    updateVoiceInfoUI();
-    if(state.voiceURI){ state.voiceURI=''; save(); }
-    return;
-  }
   sel.disabled=false;
   voiceStats={
     italian: sorted.filter(v=>isItalianVoice(v)).length,
@@ -1778,27 +1811,26 @@ function renderVoiceOptions(){
   };
   const italianOnline=sorted.filter(v=>isItalianVoice(v) && !v.localService);
   const italianLocal=sorted.filter(v=>isItalianVoice(v) && v.localService);
-  const otherVoices=sorted.filter(v=>!isItalianVoice(v) && isAllowedOtherLang(v));
   const hasItalianOnline=italianOnline.length>0 || hasRemote;
   sel.dataset.hasItalianOnline=String(hasItalianOnline);
   sel.dataset.hasItalianVoices=String(voiceStats.italian>0 || hasRemote);
-  const baseTitle=hasItalianOnline
-    ? 'Voci italiane disponibili: seleziona una voce online o locale.'
-    : 'Voci disponibili. Se possiedi voci online italiane riavvia il browser o configura un servizio cloud.';
-  sel.title=`${baseTitle} Consigliate: ${RECOMMENDED_VOICE_NAMES.join(', ')}.`;
-  const automatic=new Option('Voce del dispositivo · italiano','');
-  sel.append(automatic);
+  sel.title='Scegli una voce italiana per la lettura.';
   appendGroup('Italiano · locale', italianLocal, makeLocalOption);
   appendGroup('Italiano · browser', italianOnline, makeLocalOption);
-  appendGroup('Altre lingue', otherVoices, makeLocalOption);
+  const integrated=new Option('Italiano · voce integrata (senza API)',ITALIAN_FALLBACK_VALUE);
+  integrated.dataset.displayName='Italiano · voce integrata';
+  integrated.dataset.langHint='italiano';
+  integrated.dataset.quality='sintetica, senza chiave API';
+  sel.append(integrated);
+  voiceSelectionIndex.set(ITALIAN_FALLBACK_VALUE,{type:'integrated',value:ITALIAN_FALLBACK_VALUE,voice:{provider:'integrated-it',lang:'it-IT'}});
   if(hasRemote) appendGroup('OpenAI · online',ONLINE_TTS_VOICES,makeOnlineOption);
   const desired=ensureVoiceValue(state.voiceURI);
-  sel.value=voiceSelectionIndex.has(desired)?desired:(getPreferredLocalVoiceEntry()?.value||'');
+  sel.value=voiceSelectionIndex.has(desired)?desired:(getPreferredLocalVoiceEntry()?.value||ITALIAN_FALLBACK_VALUE);
   updateVoiceInfoUI();
 }
 // === FINE MODIFICA TTS ONLINE ===
+setupVoices();
 if('speechSynthesis' in window){
-  setupVoices();
   if(typeof speechSynthesis.addEventListener==='function'){
     speechSynthesis.addEventListener('voiceschanged', setupVoices);
   }else{
@@ -1845,28 +1877,13 @@ function buildTextAndRanges(root){
 /* Karaoke ON/OFF (toggle persistente con evidenziazione) */
 // === INIZIO MODIFICA TTS ONLINE ===
 function speakBundle(entryOverride=null){
-  if(!synth || !window.SpeechSynthesisUtterance){$('#pillStateTop').textContent='Karaoke non disponibile';return;}
   if(!karaokeBundle || !karaokeBundle.text.trim()) return;
   stopTTS(true);
   const selection=entryOverride || getSelectedVoiceEntry();
-  if(selection?.type==='online'){
-    console.warn('La modalità karaoke richiede una voce locale. Avvio fallback automatico.');
-    const fallback=applyFallbackVoiceSelection(getPreferredLocalVoiceEntry());
-    if(!fallback){
-      $('#pillStateTop').textContent='Karaoke non disponibile senza voce locale';
-      return;
-    }
-    speakBundle(fallback);
-    return;
-  }
-  const localVoice=selection?.voice||null;
+  const localVoice=selection?.type==='local'?selection.voice:
+    selection?.type==='online'?getPreferredLocalVoiceEntry()?.voice:null;
   const speechPrep=prepareSpeechText(karaokeBundle.text);
   karaokeBundle.mapSpeechToOriginal=speechPrep.mapSpeechToOriginal;
-  utter=new SpeechSynthesisUtterance(speechPrep.speechText);
-  utter.rate=state.rate||1.0;
-  assignUtteranceVoice(utter, localVoice);
-  utter.lang=localVoice?.lang||'it-IT';
-
   let ptr=-1;
   const act=(ci)=>{
     if(!state.karaoke || !karaokeBundle?.ranges.length) return;
@@ -1879,12 +1896,28 @@ function speakBundle(entryOverride=null){
     target.el.classList.add('active');
     const r=target.el.getBoundingClientRect(); if(r.top<0 || r.bottom>window.innerHeight){ target.el.scrollIntoView({behavior:'smooth',block:'center'}); }
   };
-  utter.onboundary=(e)=>{ if(e.name==='word' || typeof e.charIndex==='number') act(e.charIndex||0); };
-  utter.onstart=()=>{ $('#pillStateTop').textContent='In lettura…'; content.classList.add('karaoke'); };
+  const start=()=>{ $('#pillStateTop').textContent='In lettura…'; content.classList.add('karaoke'); };
   const clearUI=msg=>{ const prev=$('#content .word.active'); if(prev) prev.classList.remove('active'); content.classList.remove('karaoke'); $('#pillStateTop').textContent=msg; };
-  utter.onend=()=>{ state.karaoke=false; applyPrefs(); clearUI('Completato'); const cb=afterSpeak; afterSpeak=null; if(typeof cb==='function') cb(); };
-  utter.onerror=()=>{ state.karaoke=false; applyPrefs(); clearUI('Errore lettura'); afterSpeak=null; };
-  try{ synth.speak(utter); }catch(_){}
+  const finish=()=>{ state.karaoke=false; applyPrefs(); clearUI('Completato'); const cb=afterSpeak; afterSpeak=null; if(typeof cb==='function') cb(); };
+  const error=()=>{ state.karaoke=false; applyPrefs(); clearUI('Voce italiana non disponibile. Riprova con la connessione attiva.'); afterSpeak=null; };
+  const integrated=()=>{
+    ptr=-1;
+    playIntegratedItalian(speechPrep,{onstart:start,onend:finish,onerror:error,onboundary:act});
+  };
+  if(!synth||!window.SpeechSynthesisUtterance||!isItalianVoice(localVoice)){
+    integrated();
+    return;
+  }
+  try{
+    utter=new SpeechSynthesisUtterance(speechPrep.speechText);
+    utter.rate=state.rate||1.0;
+    assignUtteranceVoice(utter,localVoice);
+    utter.onboundary=e=>{if(e.name==='word'||typeof e.charIndex==='number')act(e.charIndex||0);};
+    utter.onstart=start;
+    utter.onend=finish;
+    utter.onerror=integrated;
+    synth.speak(utter);
+  }catch{integrated();}
 }
 // === FINE MODIFICA TTS ONLINE ===
 function stopTTS(quiet=false){
@@ -1909,19 +1942,37 @@ function getSelectedOrAll(){
   return $('#content');
 }
 // === INIZIO MODIFICA TTS ONLINE ===
+function playIntegratedItalian(speechPrep,callbacks={}){
+  if(!speechPrep.speechText.trim())return;
+  const selected=voiceSelectionIndex.get(ITALIAN_FALLBACK_VALUE);
+  applyFallbackVoiceSelection(selected);
+  $('#pillStateTop').textContent='Preparazione voce italiana…';
+  const onerror=callbacks.onerror||(()=>{
+    $('#pillStateTop').textContent='Voce italiana non disponibile. Riprova con la connessione attiva.';
+  });
+  playOnlineSpeech(speechPrep.speechText,{provider:'integrated-it'},{
+    onstart:callbacks.onstart||(()=>{$('#pillStateTop').textContent='In lettura…';}),
+    onend:callbacks.onend||(()=>{$('#pillStateTop').textContent='Completato';}),
+    onboundary:callbacks.onboundary,
+    onerror
+  }).catch(err=>{
+    if(err?.name!=='AbortError')onerror(err);
+  });
+}
 function speakPlainWithLocalVoice(speechPrep, localVoice){
-  if(!synth || !window.SpeechSynthesisUtterance){
-    $('#pillStateTop').textContent='Sintesi vocale non disponibile nel browser';
+  if(!synth||!window.SpeechSynthesisUtterance||!isItalianVoice(localVoice)){
+    playIntegratedItalian(speechPrep);
     return;
   }
-  utter=new SpeechSynthesisUtterance(speechPrep.speechText);
-  utter.rate=state.rate||1.0;
-  assignUtteranceVoice(utter, localVoice);
-  utter.lang=localVoice?.lang||'it-IT';
-  utter.onstart=()=>{ $('#pillStateTop').textContent='In lettura…'; };
-  utter.onend=()=>{ $('#pillStateTop').textContent='Completato'; };
-  utter.onerror=()=>{ $('#pillStateTop').textContent='Lettura non disponibile. Verifica le voci del dispositivo.'; };
-  try{ synth.speak(utter); }catch(_){}
+  try{
+    utter=new SpeechSynthesisUtterance(speechPrep.speechText);
+    utter.rate=state.rate||1.0;
+    assignUtteranceVoice(utter,localVoice);
+    utter.onstart=()=>{$('#pillStateTop').textContent='In lettura…';};
+    utter.onend=()=>{$('#pillStateTop').textContent='Completato';};
+    utter.onerror=()=>playIntegratedItalian(speechPrep);
+    synth.speak(utter);
+  }catch{playIntegratedItalian(speechPrep);}
 }
 function speakPlain(el){
   stopTTS(true);
@@ -1937,10 +1988,7 @@ function speakPlain(el){
         $('#pillStateTop').textContent='Errore voce online';
         console.warn('Riproduzione TTS online non riuscita.', err);
         const fallback=applyFallbackVoiceSelection(getPreferredLocalVoiceEntry());
-        if(fallback){
-          console.info('Passo automaticamente alla voce locale di fallback per completare la lettura.');
-          speakPlainWithLocalVoice(speechPrep, fallback.voice);
-        }
+        speakPlainWithLocalVoice(speechPrep,fallback?.voice);
       }
     }).catch(err=>{
       if(err?.name==='AbortError') return;
@@ -1953,13 +2001,11 @@ function speakPlain(el){
         console.warn('Voce online non disponibile, uso fallback locale predefinito.', err);
       }
       const fallback=applyFallbackVoiceSelection(getPreferredLocalVoiceEntry());
-      if(fallback){
-        speakPlainWithLocalVoice(speechPrep, fallback.voice);
-      }
+      speakPlainWithLocalVoice(speechPrep,fallback?.voice);
     });
     return;
   }
-  speakPlainWithLocalVoice(speechPrep, selection?.voice||null);
+  speakPlainWithLocalVoice(speechPrep,selection?.type==='local'?selection.voice:null);
 }
 // === FINE MODIFICA TTS ONLINE ===
 
