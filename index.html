@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>[TITOLO_ARGOMENTO: 3–6 parole, concrete, senza metafore]</title>
+<title>PageLayout · Lezioni inclusive</title>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
@@ -392,6 +392,113 @@ body:not(.mode-simplified) .semplificata{display:none}
   .main{padding:.6rem .8rem 3rem}
   .mermaid{min-width:360px}
 }
+
+/* Strumenti di lettura e schermata iniziale */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--accent:#124ba6;--accent-weak:#e7f0ff;--focus:#aa4b00}
+html{scroll-padding-top:145px}
+button,input,textarea,select{font:inherit;color:inherit;max-width:100%}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,[contenteditable]:focus-visible,.choice:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.toolbar{gap:7px;max-width:1440px;margin:10px auto;padding:10px 14px;font-size:15px;line-height:1.35}
+.toolbar .btn,.start-actions .btn{min-height:42px;padding:8px 12px;font-weight:600;justify-content:center}
+.toolbar-settings-menu{max-height:calc(100dvh - 100px);width:min(360px,calc(100vw - 32px));overflow:auto;transform:none}
+.toolbar-settings-menu .btn{justify-content:flex-start;flex-shrink:0;text-align:left}
+.toolbar-settings-menu>*{flex-shrink:0}
+.toolbar .sep{display:none}
+.toolbar .stepper{font-size:14px;order:7}
+#readingTools{display:contents}
+#moreTools{display:none}
+#voiceSel{max-width:min(320px,100%);min-width:0!important}
+#voiceInfo{display:block;font-size:14px;max-width:min(100%,360px);overflow-wrap:anywhere;order:5}
+#voiceInfo .voice-info-meta,#voiceInfo .voice-info-note{font-size:14px}
+#pillStateTop{order:6;font-size:14px;overflow-wrap:anywhere}
+#tbSettings,#createLesson{background:var(--accent);color:white;border-color:var(--accent)}
+#start{max-width:1080px;padding:0 24px;margin:clamp(36px,9vh,100px) auto;display:grid;grid-template-columns:1.15fr 1fr;gap:40px 56px;align-items:center}
+.brand{font-size:.92em;letter-spacing:.04em;color:var(--accent)}
+#start h1{font-size:clamp(2rem,4vw,3rem);line-height:1.06;letter-spacing:-.04em;margin:.32em 0}
+#start p{color:var(--muted);max-width:56ch}
+.start-actions{display:flex;flex-wrap:wrap;gap:10px;font-size:16px}
+.examples{background:var(--accent-weak);border-radius:20px;padding:28px}
+.examples h2{margin:0 0 20px;font-size:1.25rem;line-height:1.25}
+.examples button{position:relative;background:var(--surface);width:100%;border:1px solid var(--border);font-weight:650;font-size:1rem;text-align:left;line-height:1.3;padding:18px 42px 18px 18px;border-radius:12px}
+.examples button+button{margin-top:12px}
+.examples button span{position:absolute;right:14px;top:38%;color:var(--accent)}
+.examples small{display:block;color:var(--accent);font-weight:600;font-size:.8rem;margin-bottom:.3rem}
+button:not(:disabled):hover{border-color:var(--accent)}
+#start .start-note{grid-column:1/-1;font-size:.91rem;max-width:none;border-top:1px solid var(--border);padding-top:20px}
+body:has(#start:not([hidden])) .toolbar>:not(.toolbar-settings,#moreTools,#readingTools),
+body:has(#start:not([hidden])) #readingTools>:is(#tbKaraoke,#tbSimplify,#tbRuler,#voiceInfo,#voiceSel,#rate){display:none}
+.main,.content,.concept-text,#start>*,.manual-editor-body,.manual-editor-section,.manual-icon-input,.manual-placeholder-list details{min-width:0;overflow-wrap:anywhere}
+.content h1,.content h2{display:block;line-height:1.3;text-wrap:pretty}
+.content h1 i,.content h2 i{margin-right:.4em}
+.content img,.content svg{max-width:100%}
+.content table{display:block;overflow:auto}
+.content pre{white-space:pre-wrap}
+.content button,.manual-rich-toolbar button,.manual-btn{color:var(--fg);background:var(--surface);border:1px solid var(--border);border-radius:8px;min-height:40px}
+.content button{padding:7px 12px}
+#attivita div,#quizControls,.manual-placeholder-list summary,.manual-quiz-choice,.manual-editor-actions,.voice-api-actions{flex-wrap:wrap}
+.toc{top:150px;max-height:calc(100dvh - 170px);overflow:auto;font-size:.92rem}
+#manualEditorDialog,#importDialog{max-height:95dvh;overflow:auto}
+#editorJump{width:100%;padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--card);margin:.4rem 0}
+.manual-dialog-actions{flex-wrap:wrap}
+.manual-rich-editor:focus-within{outline:2px solid var(--accent)}
+.manual-rich-area:focus-visible{outline:none}
+.manual-rich-toolbar button{min-width:32px}
+.manual-placeholder-hint{display:none}
+#mermaidMap img{width:100%;height:auto}
+.mermaid{white-space:pre-wrap}
+.mermaid svg{white-space:normal}
+.contrast-high #tbSettings{background:var(--accent)}
+.contrast-high :is(input,textarea,select){background:var(--card);color:var(--fg)}
+.contrast-high .mermaid-wrap{background:white;color:black}
+.manual-rich-toolbar button,.manual-icon-input input{color:var(--fg)}
+.offline-icons :is(#readingTools button,#tbPrint,.manual-rich-toolbar button)::after{content:attr(title)}
+.offline-icons [data-action=remove-choice]::after{content:'×'}
+.offline-icons .btn i,.offline-icons .manual-rich-toolbar i{display:none}
+.manual-editor-body{max-height:60dvh}
+.manual-placeholder-key{font:600 .97rem/1.35 var(--ff);background:none;overflow-wrap:anywhere}
+.manual-placeholder-hint{min-width:min(200px,100%)}
+.manual-placeholder-list summary::before{content:'+';color:var(--accent);font-weight:700}
+.manual-placeholder-list details[open] summary::before{content:'−'}
+.manual-quiz-choice input[type=text]{min-width:0}
+.contrast-high{--ok:#aef7bd;--danger:#ffacb0}
+.contrast-high :is(#createLesson,#tbSettings,#manualEditorApply,#importConfirm),.contrast-high #tbSettings i{color:#000}
+.contrast-high .choice.correct{background:#123a20}
+.contrast-high .choice.wrong{background:#48151a}
+.contrast-high .toolbar .tbtn[aria-pressed=true]{border:2px solid var(--accent)}
+@media(max-width:900px){
+  html{scroll-padding-top:110px}
+  .toolbar{margin:6px;gap:5px;padding:7px;font-size:14px}
+  #moreTools{display:flex}
+  .toolbar .stepper,#moreTools[aria-expanded=false]~:is(#tbDoc,#tbPrint){display:none}
+  #readingTools{display:flex;flex-wrap:wrap;width:100%;gap:6px;order:10;max-height:40dvh;overflow:auto;padding:5px}
+  #moreTools[aria-expanded=false]+#readingTools{display:none}
+  .toolbar .btn{padding:7px 9px;min-height:41px}
+  :is(#tbPause,#tbStop,#tbSettings) i{display:none}
+  #pillStateTop{max-width:100%;font-size:13px;border:none;padding:0;background:transparent}
+  #start{grid-template-columns:1fr;padding:0 16px;margin:32px auto;gap:24px}
+  .examples{padding:18px}
+  .card{padding:14px;margin:10px 0}
+  .content h1{font-size:1.55rem}
+  .content h2{font-size:1.18rem}
+  .main{padding:6px 10px 42px}
+  .concept{gap:8px}
+  .concept-icon{min-width:30px;width:30px;height:34px}
+  .manual-editor-section,#manualEditorDialog{padding:10px}
+  .manual-editor-intro{font-size:.8rem}
+  #manualEditorDialog h2{font-size:1.12rem}
+  #manualEditorDialog .manual-editor-body{max-height:52dvh}
+  .manual-editor-body{max-height:54dvh}
+  .manual-field-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:370px){
+  .toolbar .btn{font-size:13px;padding:7px 5px}
+  .toolbar #tbSpeak i{display:none}
+}
+@media print{.toc,#start{display:none!important}.app{display:block}.card{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -402,30 +509,20 @@ body:not(.mode-simplified) .semplificata{display:none}
 <a href="#main" class="visually-hidden">Salta al contenuto principale</a>
 
 <!-- TOOLBAR -->
-<div class="toolbar" role="toolbar">
+<div class="toolbar" role="group" aria-label="Lezione e strumenti di lettura">
   <div class="toolbar-settings">
-    <button id="tbSettings" class="btn ebtn" title="[TOOLTIP_SETTINGS]" aria-label="Impostazioni">
-      <i class="fa-solid fa-gear"></i>
+    <button id="tbSettings" class="btn ebtn" title="Apri il menu della lezione" aria-label="Impostazioni della lezione">
+      <i class="fa-solid fa-book-open"></i> Lezione
     </button>
     <div id="tbSettingsMenu" class="toolbar-settings-menu" role="menu" data-open="false" hidden>
-      <button id="tbImport" class="btn ebtn" role="menuitem" title="[TOOLTIP_IMPORTA]">
-        <i class="fa-solid fa-file-import"></i><span>Importa</span>
-      </button>
-      <button id="tbPasteImport" class="btn ebtn" role="menuitem" title="[TOOLTIP_INCOLLA]">
-        <i class="fa-solid fa-paste"></i><span>Incolla contenuti</span>
-      </button>
-      <button id="tbManualEditor" class="btn ebtn" role="menuitem" title="[TOOLTIP_EDITOR_MANUALE]">
-        <i class="fa-solid fa-pen-to-square"></i><span>Inserisci contenuti</span>
-      </button>
-      <button id="tbExport" class="btn ebtn" role="menuitem" title="[TOOLTIP_ESPORTA]">
-        <i class="fa-solid fa-file-export"></i><span>Esporta</span>
-      </button>
-      <button id="tbDownloadTemplate" class="btn ebtn" role="menuitem" title="[TOOLTIP_SCARICA_MODELLO]">
-        <i class="fa-solid fa-download"></i><span>Scarica modello JSON</span>
-      </button>
-      <button id="tbDownloadExample" class="btn ebtn" role="menuitem" title="[TOOLTIP_SCARICA_DEMO_JSON]">
-        <i class="fa-solid fa-file-arrow-down"></i><span>Scarica JSON di esempio</span>
-      </button>
+      <button id="tbManualEditor" class="btn ebtn" role="menuitem"><i class="fa-solid fa-pen"></i> Modifica contenuti</button>
+      <button id="tbImport" class="btn ebtn" role="menuitem"><i class="fa-solid fa-folder-open"></i> Apri file JSON</button>
+      <button id="tbPasteImport" class="btn ebtn" role="menuitem"><i class="fa-solid fa-paste"></i> Incolla JSON</button>
+      <button id="tbSaveJson" class="btn ebtn" role="menuitem" disabled><i class="fa-solid fa-floppy-disk"></i> Salva JSON modificabile</button>
+      <button id="tbExport" class="btn ebtn" role="menuitem" disabled><i class="fa-solid fa-file-export"></i> Esporta lezione HTML</button>
+      <button id="tbDownloadTemplate" class="btn ebtn" role="menuitem"><i class="fa-solid fa-download"></i> Scarica modello JSON</button>
+      <button id="tbDownloadExample" class="btn ebtn" role="menuitem"><i class="fa-solid fa-download"></i> Scarica esempio di storia</button>
+      <button id="tbNew" class="btn ebtn" role="menuitem"><i class="fa-solid fa-plus"></i> Nuova lezione</button>
       <div class="legend-hint" role="group" aria-labelledby="legendHintTitle">
         <p id="legendHintTitle"><strong><i class="fa-solid fa-map"></i> Legenda icone</strong></p>
         <ul>
@@ -453,7 +550,8 @@ body:not(.mode-simplified) .semplificata{display:none}
       </div>
     </div>
   </div>
-  <!-- Tipografia/impaginazione (azioni non persistenti) -->
+  <button type="button" class="btn" id="moreTools" aria-expanded="false" aria-controls="readingTools">Strumenti</button>
+  <div id="readingTools">
   <button id="tbFontMinus" class="btn ebtn" title="A−"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
   <button id="tbFontPlus"  class="btn ebtn" title="A+"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
   <button id="tbSpacing"   class="btn ebtn" title="Spaziatura"><i class="fa-solid fa-arrows-up-down"></i></button>
@@ -469,15 +567,16 @@ body:not(.mode-simplified) .semplificata{display:none}
   <button id="tbKaraoke"   class="btn tbtn" aria-pressed="false" title="Karaoke One-Click (K)"><i class="fa-solid fa-highlighter"></i></button>
   <span class="sep"></span>
   <!-- TTS: Leggi (senza karaoke), Pausa, Stop + Voce + Velocità -->
-  <button id="tbSpeak" class="btn ebtn" title="Leggi senza karaoke"><i class="fa-solid fa-volume-high"></i> Leggi</button>
-  <button id="tbPause" class="btn ebtn" title="Pausa"><i class="fa-solid fa-pause"></i></button>
-  <button id="tbStop"  class="btn ebtn" title="Stop"><i class="fa-solid fa-stop"></i></button>
+
   <label class="visually-hidden" for="voiceSel">Voce</label>
   <select id="voiceSel" class="btn" style="min-width:12ch" title="Voce sintetica"></select>
   <label class="visually-hidden" for="rate">Velocità</label>
   <input type="range" id="rate" min="0.7" max="1.4" step="0.05" value="1" title="Velocità" style="accent-color:var(--accent)">
   <span id="voiceInfo" class="voice-info" aria-live="polite"></span>
-  <span class="sep"></span>
+  </div>
+  <button id="tbSpeak" class="btn ebtn" title="Leggi senza karaoke"><i class="fa-solid fa-volume-high"></i> Leggi</button>
+  <button id="tbPause" class="btn ebtn" title="Pausa"><i class="fa-solid fa-pause"></i> Pausa</button>
+  <button id="tbStop"  class="btn ebtn" title="Stop"><i class="fa-solid fa-stop"></i> Stop</button>
   <!-- Docente on demand + stampa -->
   <button id="tbDoc" class="btn tbtn" aria-pressed="false" title="Mostra/Nascondi sezione per il docente"><i class="fa-solid fa-chalkboard-user"></i> Docente</button>
   <button id="tbPrint" class="btn ebtn" title="Stampa/PDF"><i class="fa-solid fa-print"></i></button>
@@ -491,8 +590,26 @@ body:not(.mode-simplified) .semplificata{display:none}
   </div>
 </div>
 
-<div class="app" id="appRoot">
-  <!-- MAIN -->
+
+<section id="start" aria-labelledby="welcomeTitle">
+  <div class="welcome-copy">
+    <strong class="brand">PageLayout</strong>
+    <h1 id="welcomeTitle">Crea una lezione inclusiva</h1>
+    <p>Scrivi il testo, affianca una versione semplificata e aggiungi domande con suggerimenti. Puoi cominciare anche solo dal titolo.</p>
+    <div class="start-actions">
+      <button class="btn" id="createLesson">Scrivi una lezione</button>
+      <button class="btn" id="openLesson">Apri file JSON</button>
+      <button class="btn" id="pasteLesson">Incolla JSON</button>
+    </div>
+  </div>
+  <div class="examples">
+    <h2>Prova una lezione già pronta</h2>
+    <button data-example="demo-contenuti-emozioni.json"><small>Scienze umane</small>Come funzionano le emozioni <span aria-hidden="true">→</span></button>
+    <button data-example="demo-crisi-repubblicana.json"><small>Storia</small>La crisi della Repubblica romana <span aria-hidden="true">→</span></button>
+  </div>
+  <p class="start-note">Per riprendere il lavoro, salva il file JSON dal menu <b>Lezione</b>. Per condividere la pagina con gli studenti, esporta il file HTML.</p>
+</section>
+<div class="app" id="appRoot" hidden>
   <main class="main" id="main">
     <article id="content" class="content" aria-live="polite">
       <!-- ORIENTAMENTO -->
@@ -513,11 +630,11 @@ body:not(.mode-simplified) .semplificata{display:none}
       <section id="immagine" class="card">
         <h2><i class="fa-solid fa-image"></i> Immagine di contesto</h2>
         <figure>
-          <img src="https://picsum.photos/seed/argomento/1200/600" alt="[ALT_IMMAGINE: descrizione funzionale, 10–15 parole che connettono l’immagine al concetto]">
+          <img alt="">
           <div data-role="inline-svg" hidden aria-hidden="true"></div>
           <figcaption>
             <span data-role="caption-text">[DIDASCALIA_IMMAGINE: 1 riga che collega l’immagine al nucleo della lezione].</span>
-            <span data-role="credit-wrapper">Fonte: <a data-role="credit-link" href="https://picsum.photos/" target="_blank" rel="noopener">https://picsum.photos/</a></span>
+            <span data-role="credit-wrapper">Fonte: <a data-role="credit-link"  target="_blank" rel="noopener"></a></span>
           </figcaption>
         </figure>
       </section>
@@ -739,12 +856,19 @@ flowchart TD
 
 <dialog id="manualEditorDialog" aria-labelledby="manualEditorTitle" aria-modal="true" hidden>
   <form id="manualEditorForm">
-    <h2 id="manualEditorTitle">Inserisci contenuti manualmente</h2>
-    <p class="manual-editor-intro">Compila i campi per aggiornare testi, titoli, icone e quiz senza ricorrere al file JSON. Gli editor supportano l'HTML consentito dal layout.</p>
+    <h2 id="manualEditorTitle">Scrivi la lezione</h2>
+    <p class="manual-editor-intro">Il titolo è obbligatorio. Compila solo le parti che vuoi mostrare agli studenti.</p>
+    <select id="editorJump" aria-label="Vai alla sezione">
+      <option value="manualPlaceholdersTitle">Testi della lezione</option>
+      <option value="manualSectionsTitle">Titoli e icone</option>
+      <option value="manualImageTitle">Immagine e risorse</option>
+      <option value="manualMermaidTitle">Mappa</option>
+      <option value="manualGlossaryTitle">Glossario</option>
+      <option value="manualQuizTitle">Domande e risposte</option>
+    </select>
     <div class="manual-editor-body">
       <section class="manual-editor-section" aria-labelledby="manualPlaceholdersTitle">
-        <h3 id="manualPlaceholdersTitle">Segnaposto e testi</h3>
-        <p>Apri un campo per inserire o modificare il contenuto. Usa la barra in alto per applicare grassetti, liste, link o incollare HTML.</p>
+        <h3 id="manualPlaceholdersTitle">Testi della lezione</h3>
         <div id="manualPlaceholderList" class="manual-placeholder-list"></div>
         <p id="manualPlaceholderEmptyHint" class="manual-empty-hint" hidden>Nessun segnaposto trovato nel modello corrente.</p>
       </section>
@@ -813,19 +937,18 @@ flowchart TD
   </form>
 </dialog>
 
-<script>
-/* =========================================================
-   MERMAID
-   ========================================================= */
-document.addEventListener('DOMContentLoaded', () => {
-  if (window.mermaid) {
-    mermaid.initialize({
-      startOnLoad:false,
-      securityLevel:"loose",
-      flowchart:{ htmlLabels:false, wrap:true }
-    });
-    mermaid.run({querySelector:'.mermaid'});
-  }
+<input id="contentFile" type="file" accept=".json,application/json" hidden>
+<script type="application/json" id="lessonData"></script>
+<script id="reader">
+// L'esportazione usa solo il modello originale, senza risposte, credenziali o modifiche transitorie.
+const lessonSource=document.getElementById('lessonData').textContent;
+document.getElementById('lessonData').textContent='';
+const template=document.documentElement.cloneNode(true);
+document.fonts.load('900 14px "Font Awesome 6 Free"')
+  .then(fonts=>document.body.classList.toggle('offline-icons',!fonts.length))
+  .catch(()=>document.body.classList.add('offline-icons'));
+if(window.mermaid) mermaid.initialize({
+  startOnLoad:false, securityLevel:'strict', flowchart:{htmlLabels:false,wrap:true}
 });
 
 /* =========================================================
@@ -841,8 +964,11 @@ const state=Object.assign({
   simplified:false,bgIndex:0,fontIndex:0,
   rate:1.0,voiceURI:'',karaoke:false,ruler:false,showDoc:false,
   savedStepId:'orientamento'
-}, JSON.parse(localStorage.getItem(PREF)||'{}'));
-const save=()=>localStorage.setItem(PREF,JSON.stringify(state));
+}, readPrefs());
+function readPrefs(){
+  try{return JSON.parse(localStorage.getItem(PREF)||'{}');}catch{return {};}
+}
+const save=()=>{try{localStorage.setItem(PREF,JSON.stringify(state));}catch{/* Consultazione senza memoria locale. */}};
 
 /* Temi sfondo (no nero) + font */
 const BG=[
@@ -864,7 +990,9 @@ function applyPrefs(){
   document.body.classList.toggle('contrast-high',!!state.contrast);
   document.body.classList.toggle('caps-on',!!state.caps);
   document.body.classList.toggle('mode-simplified',!!state.simplified);
-  $('#docente')?.toggleAttribute('hidden', !state.showDoc);
+  $('#docente')?.toggleAttribute('hidden',!state.showDoc || !$('#docente').hasAttribute('data-available'));
+  $('#toc a[href="#docente"]').parentElement.hidden=$('#docente').hidden;
+  $('#readingRuler').hidden=!state.ruler;
 
   const t=BG[state.bgIndex%BG.length];
   const r=document.documentElement.style;
@@ -895,7 +1023,7 @@ document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 /* Righello */
 const ruler=$('#readingRuler');
-document.addEventListener('mousemove',e=>{
+document.addEventListener('pointermove',e=>{
   if(!state.ruler) return;
   const rect=content.getBoundingClientRect();
   if(e.clientY>=rect.top && e.clientY<=rect.bottom) ruler.style.transform=`translateY(${e.clientY - ruler.offsetHeight/2}px)`; else ruler.style.transform='translateY(-9999px)';
@@ -916,11 +1044,12 @@ function assignUtteranceVoice(target, voice){
 const PLACEHOLDER_REGEX=/\[[\p{L}0-9_]+(?::[^\]]*)?\]/u;
 const PLACEHOLDER_OPEN_REGEX=/\[[\p{L}0-9_]+(?::[^\]]*)?$/u;
 function instrumentWords(root){
+  if(!root) return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
   const toWrap=[]; let node;
   while(node=walker.nextNode()){
     const t=node.nodeValue; if(!t || !t.trim()) continue;
-    if(node.parentElement.closest(EXCLUDE_WRAP)) continue;
+    if(node.parentElement.closest(EXCLUDE_WRAP+',.word,svg')) continue;
     if(PLACEHOLDER_REGEX.test(t) || PLACEHOLDER_OPEN_REGEX.test(t)) continue;
     toWrap.push(node);
   }
@@ -955,64 +1084,10 @@ let voiceLibraryMatchCache=new WeakMap();
 // === INIZIO MODIFICA TTS ONLINE ===
 const LOCAL_VOICE_PREFIX='local::';
 const ONLINE_VOICE_PREFIX='online::';
-const ONLINE_TTS_VOICES=[
-  {
-    id:'diego-neurale',
-    name:'Diego (online)',
-    description:'Voce maschile energica consigliata per spiegazioni coinvolgenti.',
-    provider:'openai-demo',
-    service:'OpenAI Text-to-Speech',
-    lang:'it-IT',
-    model:'tts-1',
-    remoteVoice:'alloy',
-    quality:'naturale',
-    style:'energico',
-    libraryId:'azure-it-it-diego-neural',
-    requiresApiKey:true
-  },
-  {
-    id:'giuseppe-neurale',
-    name:'Giuseppe (online)',
-    description:'Voce maschile equilibrata ideale per lezioni strutturate.',
-    provider:'openai-demo',
-    service:'OpenAI Text-to-Speech',
-    lang:'it-IT',
-    model:'tts-1',
-    remoteVoice:'onyx',
-    quality:'naturale',
-    style:'equilibrato',
-    libraryId:'azure-it-it-giuseppe-neural',
-    requiresApiKey:true
-  },
-  {
-    id:'elsa-neurale',
-    name:'Elsa (online)',
-    description:'Voce femminile luminosa e chiara, perfetta per spiegazioni guidate.',
-    provider:'openai-demo',
-    service:'OpenAI Text-to-Speech',
-    lang:'it-IT',
-    model:'tts-1',
-    remoteVoice:'nova',
-    quality:'naturale',
-    style:'chiaro',
-    libraryId:'azure-it-it-elsa-neural',
-    requiresApiKey:true
-  },
-  {
-    id:'isabella-neurale',
-    name:'Isabella (online)',
-    description:'Voce femminile morbida e naturale per letture rassicuranti.',
-    provider:'openai-demo',
-    service:'OpenAI Text-to-Speech',
-    lang:'it-IT',
-    model:'tts-1',
-    remoteVoice:'verse',
-    quality:'naturale',
-    style:'caldo',
-    libraryId:'azure-it-it-isabella-neural',
-    requiresApiKey:true
-  }
-];
+const ONLINE_TTS_VOICES=['alloy','onyx','nova','shimmer'].map(remoteVoice=>({
+  id:remoteVoice,remoteVoice,name:remoteVoice,provider:'openai-demo',service:'OpenAI Text-to-Speech',
+  lang:'it-IT',model:'tts-1',requiresApiKey:true
+}));
 const OPENAI_TTS_MAX_CHARS=4096;
 const OPENAI_TTS_STORAGE_KEY='layoutInclusivo:tts:openai-demo:key';
 const normalizeApiKeyValue=value=>{
@@ -1069,7 +1144,7 @@ function refreshOpenAiKeyUI(feedback){
     if(feedback){ status.textContent=feedback; }
     else if(hasStored){ status.textContent='Chiave OpenAI salvata su questo dispositivo.'; }
     else if(getGlobalOpenAiKey()){ status.textContent='Chiave OpenAI fornita globalmente via script.'; }
-      else status.textContent='Per usare Diego, Giuseppe, Elsa e Isabella inserisci una chiave API OpenAI personale.';
+      else status.textContent='La voce del dispositivo non richiede una chiave. Le voci OpenAI sono facoltative e possono comportare costi.';
   }
   updateVoiceInfoUI();
   updateVoiceAvailabilityMessage();
@@ -1090,12 +1165,14 @@ function setupOpenAiKeyControls(){
         persistOpenAiKey('');
         refreshOpenAiKeyUI('Chiave rimossa. Inserisci un nuovo valore per usare le voci online.');
       }
+      renderVoiceOptions();
     });
   }
   if(clearBtn){
     clearBtn.addEventListener('click',()=>{
       persistOpenAiKey('');
       refreshOpenAiKeyUI('Chiave rimossa. Le voci online resteranno disabilitate finché non ne inserisci una.');
+      renderVoiceOptions();
     });
   }
   input.addEventListener('keydown',(event)=>{
@@ -1188,12 +1265,8 @@ function ensureVoiceValue(value=''){ if(!value) return ''; if(value.startsWith(L
 function getVoiceEntry(value=''){ return voiceSelectionIndex.get(value)||null; }
 function getOnlineVoiceConfigById(id=''){ return ONLINE_TTS_VOICES.find(v=>v.id===id)||null; }
 function getPreferredLocalVoiceEntry(){
-  const preferredLocal=lastSortedVoices.find(v=>v.localService && getPreferredVoiceLabel(v));
-  const candidate=preferredLocal
-    || lastSortedVoices.find(v=>isItalianVoice(v) && v.localService)
-    || lastSortedVoices.find(v=>v.localService)
-    || lastSortedVoices[0]
-    || null;
+  const candidate=lastSortedVoices.find(v=>isItalianVoice(v) && v.localService)
+    || lastSortedVoices.find(isItalianVoice) || null;
   if(!candidate) return null;
   return {type:'local', voice:candidate, value:encodeLocalVoiceValue(candidate.voiceURI)};
 }
@@ -1303,7 +1376,7 @@ function updateVoiceAvailabilityMessage(){
   if(!status) return;
   const hasLibrary=voiceLibraryEntries.length>0;
   if(!voiceStats.italian && !hasLibrary){
-    status.textContent='Nessuna voce italiana rilevata. Caricamento libreria online in corso…';
+    status.textContent='Il browser non ha elencato voci italiane. Prova la voce predefinita del dispositivo.';
     return;
   }
   const parts=[];
@@ -1313,7 +1386,7 @@ function updateVoiceAvailabilityMessage(){
   }
   let message='';
   if(hasLibrary){
-    const base=`Libreria online: ${voiceLibraryEntries.length} voci neurali italiane disponibili.`;
+    const base=`Il catalogo descrive ${voiceLibraryEntries.length} voci italiane. La disponibilità dipende dal dispositivo.`;
     message = parts.length ? `${base} Nel browser: ${parts.join(', ')}.` : base;
   }else{
     message = parts.length
@@ -1321,7 +1394,7 @@ function updateVoiceAvailabilityMessage(){
       : 'Nessuna voce italiana rilevata.';
   }
   if(hasLibrary && ONLINE_TTS_VOICES.some(v=>v.requiresApiKey) && !hasOpenAiCredentials()){
-    const reminder='Per usare le voci online inserisci la tua chiave API OpenAI nel menu Impostazioni.';
+    const reminder='Solo le voci OpenAI richiedono una chiave personale.';
     message = message ? `${message} ${reminder}` : reminder;
   }
   const recommendedInfo=`Voci consigliate: ${RECOMMENDED_VOICE_NAMES.join(', ')}.`;
@@ -1604,10 +1677,8 @@ function isItalianVoice(v){
   if(ITALIAN_NAME_HINTS.some(re=>re.test(name))) return true;
   return ITALIAN_COMMON_NAMES.some(common=>name.includes(common));
 }
-async function setupVoices(){
-  let allVoices=synth.getVoices();
-  if(!allVoices.length) allVoices=await waitForVoices();
-  voices=Array.isArray(allVoices) ? allVoices.slice() : [];
+function setupVoices(){
+  voices=synth?.getVoices()||[];
   renderVoiceOptions();
 }
 
@@ -1633,8 +1704,8 @@ function renderVoiceOptions(){
     return diff!==0?diff:(a.name.localeCompare(b.name));
   });
   lastSortedVoices=sorted;
-  const hasRemote=ONLINE_TTS_VOICES.length>0;
-  if(!sorted.length && !hasRemote){
+  const hasRemote=hasOpenAiCredentials() && ONLINE_TTS_VOICES.length>0;
+  if(!synth && !hasRemote){
     const o=document.createElement('option');
     o.textContent='Nessuna voce disponibile';
     o.disabled=true; o.selected=true; o.value='';
@@ -1650,7 +1721,7 @@ function renderVoiceOptions(){
   voiceStats={
     italian: sorted.filter(v=>isItalianVoice(v)).length,
     italianOnline: sorted.filter(v=>isItalianVoice(v) && !v.localService).length
-      + ONLINE_TTS_VOICES.filter(v=>(v.lang||'').toLowerCase().startsWith('it')).length
+      + (hasRemote?ONLINE_TTS_VOICES.length:0)
   };
   updateVoiceAvailabilityMessage();
   const makeLocalOption=v=>{
@@ -1686,24 +1757,15 @@ function renderVoiceOptions(){
     voiceSelectionIndex.set(value,{type:'online', voice:Object.assign({}, voice), value});
     const o=document.createElement('option');
     const langLabel=voice.lang||'it-IT';
-    const libraryEntry=voice.libraryId ? getLibraryEntryById(voice.libraryId) : null;
-    const providerLabel=libraryEntry?.provider || voice.provider;
-    const serviceLabel=libraryEntry?.service || voice.service || voice.provider;
-    const preferredLabel=detectPreferredVoiceNameFromText(`${voice.name} ${voice.libraryId||''}`);
-    const infoParts=[langLabel, voice.quality||'naturale', serviceLabel];
-    const labelParts=['online'];
-    if(preferredLabel) labelParts.push('consigliata');
+    const infoParts=[langLabel, voice.quality||'naturale', voice.service];
     o.value=value;
-    o.textContent=`${voice.name} (${labelParts.join(' · ')}) – ${infoParts.filter(Boolean).join(' · ')}`;
+    o.textContent=`${voice.remoteVoice} (online) – ${infoParts.filter(Boolean).join(' · ')}`;
     o.dataset.online='true';
     o.dataset.quality=voice.quality||'naturale';
     o.dataset.langHint=langLabel.toLowerCase().startsWith('it')?'italiano':langLabel;
-    o.dataset.displayName=voice.name;
+    o.dataset.displayName=voice.remoteVoice;
     o.dataset.source='cloud';
-    if(preferredLabel) o.dataset.preferred=preferredLabel;
-    if(voice.libraryId) o.dataset.libraryId=voice.libraryId;
-    if(providerLabel) o.dataset.libraryProvider=providerLabel;
-    if(voice.description) o.dataset.description=voice.description;
+    o.dataset.libraryProvider=voice.service;
     if(voice.requiresApiKey) o.dataset.requiresKey='true';
     return o;
   };
@@ -1717,41 +1779,21 @@ function renderVoiceOptions(){
   const italianOnline=sorted.filter(v=>isItalianVoice(v) && !v.localService);
   const italianLocal=sorted.filter(v=>isItalianVoice(v) && v.localService);
   const otherVoices=sorted.filter(v=>!isItalianVoice(v) && isAllowedOtherLang(v));
-  const hasItalianOnline=italianOnline.length>0 || ONLINE_TTS_VOICES.some(v=>(v.lang||'').toLowerCase().startsWith('it'));
+  const hasItalianOnline=italianOnline.length>0 || hasRemote;
   sel.dataset.hasItalianOnline=String(hasItalianOnline);
   sel.dataset.hasItalianVoices=String(voiceStats.italian>0 || hasRemote);
   const baseTitle=hasItalianOnline
     ? 'Voci italiane disponibili: seleziona una voce online o locale.'
     : 'Voci disponibili. Se possiedi voci online italiane riavvia il browser o configura un servizio cloud.';
   sel.title=`${baseTitle} Consigliate: ${RECOMMENDED_VOICE_NAMES.join(', ')}.`;
-  if(hasRemote) appendGroup('Italiano · online (servizi cloud)', ONLINE_TTS_VOICES, makeOnlineOption);
-  appendGroup('Italiano · online (browser)', italianOnline, makeLocalOption);
+  const automatic=new Option('Voce del dispositivo · italiano','');
+  sel.append(automatic);
   appendGroup('Italiano · locale', italianLocal, makeLocalOption);
-  appendGroup('Altre lingue · inglese, francese, spagnolo', otherVoices, makeLocalOption);
-  const desiredValue=ensureVoiceValue(state.voiceURI);
-  if(desiredValue!==state.voiceURI){ state.voiceURI=desiredValue; save(); }
-  if(desiredValue && voiceSelectionIndex.has(desiredValue)){
-    sel.value=desiredValue;
-  }else{
-    const fallbackLocal=getPreferredLocalVoiceEntry();
-    if(fallbackLocal && voiceSelectionIndex.has(fallbackLocal.value)){
-      sel.value=fallbackLocal.value;
-      state.voiceURI=fallbackLocal.value;
-      save();
-    }else if(hasRemote){
-      const firstOnline=encodeOnlineVoiceValue(ONLINE_TTS_VOICES[0]?.id||'');
-      if(firstOnline && voiceSelectionIndex.has(firstOnline)){
-        sel.value=firstOnline;
-        state.voiceURI=firstOnline;
-        save();
-      }
-    }else if(sorted[0]){
-      const value=encodeLocalVoiceValue(sorted[0].voiceURI);
-      sel.value=value;
-      state.voiceURI=value;
-      save();
-    }
-  }
+  appendGroup('Italiano · browser', italianOnline, makeLocalOption);
+  appendGroup('Altre lingue', otherVoices, makeLocalOption);
+  if(hasRemote) appendGroup('OpenAI · online',ONLINE_TTS_VOICES,makeOnlineOption);
+  const desired=ensureVoiceValue(state.voiceURI);
+  sel.value=voiceSelectionIndex.has(desired)?desired:(getPreferredLocalVoiceEntry()?.value||'');
   updateVoiceInfoUI();
 }
 // === FINE MODIFICA TTS ONLINE ===
@@ -1767,7 +1809,7 @@ const getSelectedVoiceEntry=()=>getVoiceEntry($('#voiceSel')?.value||'');
 
 renderVoiceLibrary();
 updateVoiceAvailabilityMessage();
-fetch('italian-voice-library.json')
+if(location.protocol!=='file:') fetch('italian-voice-library.json')
   .then(res=>res.ok?res.json():Promise.reject(new Error(`HTTP ${res.status}`)))
   .then(data=>{ if(data?.voices) registerVoiceLibrary(data.voices); })
   .catch(err=>{
@@ -1803,6 +1845,7 @@ function buildTextAndRanges(root){
 /* Karaoke ON/OFF (toggle persistente con evidenziazione) */
 // === INIZIO MODIFICA TTS ONLINE ===
 function speakBundle(entryOverride=null){
+  if(!synth || !window.SpeechSynthesisUtterance){$('#pillStateTop').textContent='Karaoke non disponibile';return;}
   if(!karaokeBundle || !karaokeBundle.text.trim()) return;
   stopTTS(true);
   const selection=entryOverride || getSelectedVoiceEntry();
@@ -1826,7 +1869,7 @@ function speakBundle(entryOverride=null){
 
   let ptr=-1;
   const act=(ci)=>{
-    if(!state.karaoke || !karaokeBundle.ranges.length) return;
+    if(!state.karaoke || !karaokeBundle?.ranges.length) return;
     const map=karaokeBundle.mapSpeechToOriginal;
     const idx=map?.length ? map[Math.min(Math.max(ci,0), map.length-1)] ?? ci : ci;
     while(ptr+1<karaokeBundle.ranges.length && idx>=karaokeBundle.ranges[ptr+1].start) ptr++;
@@ -1847,7 +1890,8 @@ function speakBundle(entryOverride=null){
 function stopTTS(quiet=false){
   // === INIZIO MODIFICA TTS ONLINE ===
   stopRemotePlayback();
-  if(synth.speaking||synth.pending) synth.cancel();
+  if(utter)utter.onend=utter.onerror=utter.onstart=utter.onboundary=null;
+  if(synth?.speaking||synth?.pending) synth.cancel();
   paused=false;
   remotePaused=false;
   // === FINE MODIFICA TTS ONLINE ===
@@ -1866,13 +1910,17 @@ function getSelectedOrAll(){
 }
 // === INIZIO MODIFICA TTS ONLINE ===
 function speakPlainWithLocalVoice(speechPrep, localVoice){
+  if(!synth || !window.SpeechSynthesisUtterance){
+    $('#pillStateTop').textContent='Sintesi vocale non disponibile nel browser';
+    return;
+  }
   utter=new SpeechSynthesisUtterance(speechPrep.speechText);
   utter.rate=state.rate||1.0;
   assignUtteranceVoice(utter, localVoice);
   utter.lang=localVoice?.lang||'it-IT';
   utter.onstart=()=>{ $('#pillStateTop').textContent='In lettura…'; };
   utter.onend=()=>{ $('#pillStateTop').textContent='Completato'; };
-  utter.onerror=()=>{ $('#pillStateTop').textContent='Errore lettura'; };
+  utter.onerror=()=>{ $('#pillStateTop').textContent='Lettura non disponibile. Verifica le voci del dispositivo.'; };
   try{ synth.speak(utter); }catch(_){}
 }
 function speakPlain(el){
@@ -2057,13 +2105,11 @@ function isSafeUrl(url,{allowDataImage=false}={}){
   if(typeof url!=='string') return false;
   const trimmed=url.trim();
   if(!trimmed) return false;
-  const lower=trimmed.toLowerCase();
-  if(lower.startsWith('javascript:')||lower.startsWith('vbscript:')) return false;
-  if(lower.startsWith('data:')){
-    if(!allowDataImage) return false;
-    if(!/^data:image\//i.test(trimmed)) return false;
-  }
-  return true;
+  if(allowDataImage && /^data:image\//i.test(trimmed))return true;
+  try{
+    const parsed=new URL(trimmed,'https://example.org/');
+    return ['https:','http:'].includes(parsed.protocol)||(!allowDataImage&&parsed.protocol==='mailto:');
+  }catch{return false;}
 }
 function isSafeHref(url){
   return isSafeUrl(url,{allowDataImage:false});
@@ -2143,29 +2189,8 @@ function toPlainText(value){
   tmp.innerHTML=toSafeHTML(value);
   return tmp.textContent||'';
 }
-function makeKeyRegex(key){
-  const escaped=key.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\$&');
-  return new RegExp('\\['+ escaped +'(?::[^\\]]*)?\\]','g');
-}
-function escapeForJsLiteral(value){
-  if(value===null || value===undefined) return null;
-  try{
-    const jsonEncoded=JSON.stringify(String(value));
-    const withoutQuotes=jsonEncoded.slice(1,-1);
-    return withoutQuotes.replace(/[\'`]/g, ch=>'\\'+ch);
-  }catch(_){
-    const raw=String(value);
-    const replacements={"\\":"\\\\","\"":"\\\"","'":"\\'","`":"\\`","\n":"\\n","\r":"\\r","\u2028":"\\u2028","\u2029":"\\u2029"};
-    return raw.replace(/[\\"'`\n\r\u2028\u2029]/g, ch=>replacements[ch]||ch);
-  }
-}
-function replaceInString(str,map){
-  if(typeof str!=='string') return str;
-  let out=str;
-  for(const k of Object.keys(map)){
-    out=out.replace(makeKeyRegex(k), String(map[k]));
-  }
-  return out;
+function replaceInString(text,values){
+  return text.replace(/\[([A-ZÀ-Ü0-9_]+)(?::[^\]]*)?\]/g,(_,key)=>values[key]??'');
 }
 
 /* Click nel testo su parole chiave annotate */
@@ -2178,6 +2203,7 @@ document.addEventListener('click', (e)=>{
 /* =========================================================
    MICRO-ATTIVAZIONE
    ========================================================= */
+function bindMicroQuiz(){
 $('.microqa')?.addEventListener('click',e=>{
   const b=e.target.closest('button[data-choice]'); if(!b) return;
   const item=b.closest('.item'); const fb=item.querySelector('.feedback');
@@ -2188,6 +2214,7 @@ $('.microqa')?.addEventListener('click',e=>{
     fb.textContent='Quasi. Rileggi la domanda: punta all’aspetto centrale, non al contesto.';
   }
 });
+}
 
 /* =========================================================
    ATTIVITÀ GUIDATA
@@ -2219,12 +2246,13 @@ function initGuidedTask(){
     helpEl.style.display='none';
     helpEl.textContent='';
   }
-  guidedTaskTexts.success=getPlaceholderValue('SPIEGAZIONE_SUCCINTA','[SPIEGAZIONE_SUCCINTA]');
-  guidedTaskTexts.retry=getPlaceholderValue('INDIZIO_DIAGNOSTICO','[INDIZIO_DIAGNOSTICO]');
+  guidedTaskTexts.success=getPlaceholderValue('SPIEGAZIONE_SUCCINTA','Hai ordinato correttamente i passaggi.');
+  guidedTaskTexts.retry=getPlaceholderValue('INDIZIO_DIAGNOSTICO','Controlla quale passaggio deve venire prima.');
   guidedTaskTexts.help1=getPlaceholderValue('AIUTO_1', readButtonLabel($('#btnHelp1')) || '[AIUTO_1]');
   guidedTaskTexts.help2=getPlaceholderValue('AIUTO_2', readButtonLabel($('#btnHelp2')) || '[AIUTO_2]');
   guidedTaskTexts.help3=getPlaceholderValue('SOLUZIONE_COMMENTATA', readButtonLabel($('#btnHelp3')) || '[SOLUZIONE_COMMENTATA]');
 }
+function bindGuidedTask(){
 $('#taskOrder').addEventListener('click',e=>{
   const b=e.target.closest('button[data-step]'); if(!b) return;
   const val=(b.dataset.step||'').trim(); if(!val || selectedOrder.includes(val)) return;
@@ -2243,25 +2271,28 @@ $('#btnResetOrder').addEventListener('click',()=>{ selectedOrder=[]; updateOrder
 $('#btnHelp1').addEventListener('click',()=>{ const h=$('#taskHelp'); h.style.display='block'; h.innerHTML=toSafeHTML(guidedTaskTexts.help1||'[AIUTO_1]'); });
 $('#btnHelp2').addEventListener('click',()=>{ const h=$('#taskHelp'); h.style.display='block'; h.innerHTML=toSafeHTML(guidedTaskTexts.help2||'[AIUTO_2]'); });
 $('#btnHelp3').addEventListener('click',()=>{ const h=$('#taskHelp'); h.style.display='block'; const txt=guidedTaskTexts.help3||'[SOLUZIONE_COMMENTATA]'; h.innerHTML=`<div class="good"><i class="fa-solid fa-bolt"></i> Soluzione.</div> ${toSafeHTML(txt)}`; });
+}
 
 /* =========================================================
    QUIZ UNIFICATO
    ========================================================= */
-const quizData=[
-  // Mantieni sincronizzato con la logica in ingestData
-  {q:"[Q1_TESTO: concetto chiave #1]", choices:["[Q1_OPZ_1]","[Q1_OPZ_2]","[Q1_OPZ_3]","[Q1_OPZ_4]"], correct:1, hint:"[Q1_HINT]", explain:"[Q1_SPEGAZIONE]."},
- {q:"[Q2_TESTO: concetto chiave #2]", choices:["[Q2_OPZ_1]","[Q2_OPZ_2]","[Q2_OPZ_3]","[Q2_OPZ_4]"], correct:0, hint:"[Q2_HINT]", explain:"[Q2_SPEGAZIONE]."},
- {q:"[Q3_TESTO: applicazione di base]", choices:["[Q3_OPZ_1]","[Q3_OPZ_2]","[Q3_OPZ_3]","[Q3_OPZ_4]"], correct:2, hint:"[Q3_HINT]", explain:"[Q3_SPEGAZIONE]."}
-];
+const quizData=[];
 let qi=0, attempts=0, quizIntroSpoken=false;
-const quizListEl=$('#quizList');
-const quizHintEl=$('#quizHint');
-const quizExplainEl=$('#quizExplain');
-const btnReadQ=$('#btnReadQ');
-const btnNext=$('#btnNext');
-const btnHint=$('#btnHint');
-const btnShowSolution=$('#btnShowSolution');
-const quizState=$('#quizState');
+let quizListEl,quizHintEl,quizExplainEl,btnReadQ,btnNext,btnHint,btnShowSolution,quizState;
+function bindQuiz(){
+  quizListEl=$('#quizList');
+  quizHintEl=$('#quizHint');
+  quizExplainEl=$('#quizExplain');
+  btnReadQ=$('#btnReadQ');
+  btnNext=$('#btnNext');
+  btnHint=$('#btnHint');
+  btnShowSolution=$('#btnShowSolution');
+  quizState=$('#quizState');
+  btnReadQ.addEventListener('click',readCurrentQuestionPack);
+  btnNext.addEventListener('click', nextQuestion);
+  btnHint.addEventListener('click', showExtraHint);
+  btnShowSolution.addEventListener('click', revealSolution);
+}
 
 function renderQuizList(){
   quizListEl.innerHTML='';
@@ -2271,6 +2302,7 @@ function renderQuizList(){
     const questionHtml=toSafeHTML(q.q);
     qEl.innerHTML=`Domanda ${idx+1}/${quizData.length}. ${questionHtml}`; wrap.appendChild(qEl);
     const ul=document.createElement('ul'); ul.className='choice-list'; ul.setAttribute('role','radiogroup');
+    ul.setAttribute('aria-label',qEl.textContent);
     q.choices.forEach((txt,i)=>{
       const li=document.createElement('li'); li.className='choice'; li.setAttribute('role','radio'); li.setAttribute('aria-checked','false'); li.tabIndex=0;
       const choiceHtml=toSafeHTML(txt);
@@ -2302,6 +2334,7 @@ function resetQuizFeedback(){
 }
 function lockActiveChoices(){ $$('.quiz-item.active .choice').forEach(c=>c.style.pointerEvents='none'); }
 function grade(qIndex, choiceIndex, li){
+  if(li.style.pointerEvents==='none')return;
   if(qIndex!==qi) setActiveQuestion(qIndex);
   const q=quizData[qi];
   $$('.quiz-item.active .choice').forEach(c=>{ c.classList.remove('selected'); c.setAttribute('aria-checked','false'); });
@@ -2344,41 +2377,36 @@ function revealSolution(){
 function nextQuestion(){
   if(qi<quizData.length-1){ setActiveQuestion(qi+1); }
   else{
-    const finale=getPlaceholderValue('CONSIGLIO_STUDIO','[CONSIGLIO_STUDIO].');
+    const finale=getPlaceholderValue('CONSIGLIO_STUDIO','Ripassa le domande che ti hanno messo in difficoltà.');
     quizExplainEl.innerHTML = `<div class="good"><i class="fa-solid fa-flag-checkered"></i> Verifica completata.</div> ${toSafeHTML(finale)}`;
     quizExplainEl.style.display='block';
     btnNext.disabled=true; btnHint.style.display='none'; btnShowSolution.style.display='none';
     const tmp=document.createElement('div'); tmp.textContent=quizExplainEl.textContent; speakPlain(tmp);
   }
 }
-btnReadQ.addEventListener('click', ()=>{
-  if(!quizIntroSpoken){
-    quizIntroSpoken=true;
-    speakPlain($('#quizIntro')); // plain
-    setTimeout(readCurrentQuestionPack, 300);
-  }else readCurrentQuestionPack();
-});
 function readCurrentQuestionPack(){
-  const active=$('.quiz-item.active');
+  const q=quizData[qi];
+  if(!q)return;
   const pack=document.createElement('div');
-  pack.appendChild(active.querySelector('.qtext').cloneNode(true));
-  const opts=document.createElement('ul'); opts.innerHTML = $$('.quiz-item.active .choice label').map(l=>`<li>${l.textContent}</li>`).join('');
-  pack.appendChild(opts); speakPlain(pack);
+  pack.textContent=[quizIntroSpoken?'':$('#quizIntro').textContent,q.q,...q.choices].map(toPlainText).join('. ');
+  quizIntroSpoken=true;
+  speakPlain(pack);
 }
-btnNext.addEventListener('click', nextQuestion);
-btnHint.addEventListener('click', showExtraHint);
-btnShowSolution.addEventListener('click', revealSolution);
 
 /* =========================================================
    INDICATORE DI PASSO
    ========================================================= */
-const STEPS=['orientamento','immagine','percorso','attivazione','primer','schema','attivita','quiz'];
+const stepOrder=['orientamento','immagine','percorso','attivazione','primer','schema','attivita','quiz'];
+let STEPS=stepOrder;
 let currentStepIndex=0;
 function setStepById(id){
   const i=STEPS.indexOf(id); if(i>=0){ currentStepIndex=i; updateStepperUI(); state.savedStepId=id; save(); }
 }
 function updateStepperUI(){
-  $$('.stepper .dot').forEach((d,idx)=>d.classList.toggle('active', idx<=currentStepIndex));
+  $$('.stepper .dot').forEach((d,idx)=>{
+    d.hidden=idx>=STEPS.length;
+    d.classList.toggle('active',idx<=currentStepIndex);
+  });
   $('#stepLabel').textContent = `Passo ${currentStepIndex+1}/${STEPS.length}`;
 }
 const obs=new IntersectionObserver(entries=>{
@@ -2389,7 +2417,7 @@ const obs=new IntersectionObserver(entries=>{
     }
   });
 },{root:null,rootMargin:'-40% 0px -50% 0px',threshold:0.0});
-STEPS.forEach(id=>{ const el=document.getElementById(id); if(el) obs.observe(el); });
+
 
 /* =========================================================
    CONTROLLI UI (toolbar)
@@ -2449,19 +2477,17 @@ $('#tbPause').addEventListener('click',()=>{
     return;
   }
   // === FINE MODIFICA TTS ONLINE ===
-  if(!speechSynthesis.speaking) return;
+  if(!synth?.speaking) return;
   if(!paused){ speechSynthesis.pause(); paused=true; $('#pillStateTop').textContent='In pausa'; }
   else{ speechSynthesis.resume(); paused=false; $('#pillStateTop').textContent='In lettura…'; }
 });
-$('#tbStop').addEventListener('click',()=>{ paused=false; stopTTS(); });
+$('#tbStop').addEventListener('click',()=>{state.karaoke=false; applyPrefs(); stopTTS();});
 
 $('#tbPrint').addEventListener('click',()=>window.print());
 
 /* Shortcut tastiera essenziali */
 document.addEventListener('keydown',e=>{
-  if(/input|textarea|select/i.test(e.target.tagName)) return;
-  if((e.key==='+'||e.key==='=')&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); state.font=clamp(state.font+2,14,28); applyPrefs(); }
-  if(e.key==='-'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); state.font=clamp(state.font-2,14,28); applyPrefs(); }
+  if(e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('dialog,input,textarea,select') || app.hidden) return;
   const k=e.key.toLowerCase();
   if(k==='c'){ state.contrast=!state.contrast; applyPrefs(); }
   if(k==='r'){ state.ruler=!state.ruler; applyPrefs(); }
@@ -2473,11 +2499,7 @@ document.addEventListener('keydown',e=>{
 /* =========================================================
    AVVIO
    ========================================================= */
-buildGlossary();
-instrumentWords(content);
-annotateKeywordWords();
-renderQuizList();
-setActiveQuestion(0,false);
+
 applyPrefs();
 
 /* TOC: aggiorna passo su click */
@@ -2539,7 +2561,7 @@ document.addEventListener('click',e=>{
 </script>
 
 <!-- ==== UPGRADE PACK: Import/Export + Incolla JSON + Segnaposto Globali ==== -->
-<script>
+<script id="author">
 (function(){
   // Safe helpers (use existing functions if present, else no-op)
   const NOP = function(){};
@@ -2555,29 +2577,18 @@ document.addEventListener('click',e=>{
   let importDialogLastFocus=null;
 
   function capturePlaceholderDescriptors(){
-    const root=document.body;
-    const walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     const descriptors=new Map();
-    const regex=/\[([^:\]]+)(?::([^\]]*))?\]/g;
-    let node;
-    while((node=walker.nextNode())){
-      const text=node.nodeValue;
-      if(!text || text.indexOf('[')===-1) continue;
-      let match;
-      while((match=regex.exec(text))){
-        const rawKey=match[1];
-        if(!rawKey) continue;
-        const key=rawKey.trim();
-        if(!key) continue;
-        const hint=(match[2]||'').trim();
-        if(!descriptors.has(key)){
-          descriptors.set(key,{key,hint});
-        }else if(hint && !descriptors.get(key).hint){
-          descriptors.get(key).hint=hint;
-        }
+    const walker=document.createTreeWalker(template.querySelector('#content'),NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      if(walker.currentNode.parentElement.closest('#glossario,#immagine,.mermaid,script,style'))continue;
+      for(const [,key,hint] of walker.currentNode.data.matchAll(/\[([A-ZÀ-Ü0-9_]+)(?::([^\]]*))?\]/g)){
+        descriptors.set(key,{key,hint:hint?.trim()||''});
       }
     }
-    return Array.from(descriptors.values()).sort((a,b)=>a.key.localeCompare(b.key,'it',{sensitivity:'base'}));
+    for(const key of ['SPIEGAZIONE_SUCCINTA','INDIZIO_DIAGNOSTICO','CONSIGLIO_STUDIO']){
+      descriptors.set(key,{key,hint:''});
+    }
+    return [...descriptors.values()];
   }
 
   const initialPlaceholderDescriptors=capturePlaceholderDescriptors();
@@ -2663,7 +2674,7 @@ document.addEventListener('click',e=>{
         closeImportDialog('success');
       }catch(err){
         console.error(err);
-        showImportError('Importazione non riuscita: verifica la struttura del JSON.');
+        showImportError(err.message);
         importTextarea.focus();
       }
     });
@@ -2743,7 +2754,7 @@ document.addEventListener('click',e=>{
     {key:'docente', label:'Per il docente', selector:'#docente>h2'}
   ];
 
-  const MODULE_ICON_COUNT=8;
+  const MODULE_ICON_COUNT=3;
 
   function normalizeIconClass(value){
     if(typeof value!=='string') return '';
@@ -2824,6 +2835,9 @@ document.addEventListener('click',e=>{
     const area=document.createElement('div');
     area.className='manual-rich-area';
     area.contentEditable='true';
+    area.setAttribute('role','textbox');
+    area.setAttribute('aria-multiline','true');
+    area.setAttribute('aria-label',placeholder);
     area.dataset.placeholder=placeholder;
     wrapper.append(toolbar, area);
 
@@ -2903,11 +2917,14 @@ document.addEventListener('click',e=>{
         initialPlaceholderDescriptors.forEach((info,idx)=>{
           const details=document.createElement('details');
           details.className='manual-placeholder-item';
-          if(idx<4) details.open=true;
+          if(idx<2) details.open=true;
           const summary=document.createElement('summary');
           const keySpan=document.createElement('span');
           keySpan.className='manual-placeholder-key';
-          keySpan.textContent=`[${info.key}]`;
+          const names={TITOLO_ARGOMENTO:'Titolo della lezione',SCOP0_IN_2_RIGHE:'Obiettivi',UTILITÀ_IN_2_RIGHE:'Utilità',PRIMA_DI_INIZIARE:'Prima di iniziare'};
+          const label=names[info.key] || info.key.toLowerCase().replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+          keySpan.textContent=label;
+          details.dataset.field=info.key;
           summary.appendChild(keySpan);
           if(info.hint){
             const hintSpan=document.createElement('span');
@@ -2918,7 +2935,8 @@ document.addEventListener('click',e=>{
           details.appendChild(summary);
           const editorWrap=document.createElement('div');
           editorWrap.className='manual-placeholder-editor';
-          const editor=createRichEditor({placeholder:info.hint||'Scrivi il contenuto…'});
+          const editor=createRichEditor({placeholder:info.key==='TITOLO_ARGOMENTO'?'Ad esempio, il ciclo dell’acqua':'Scrivi il contenuto…'});
+          editor.area.setAttribute('aria-label',label);
           editorWrap.appendChild(editor.root);
           details.appendChild(editorWrap);
           manualPlaceholderList.appendChild(details);
@@ -3033,14 +3051,14 @@ document.addEventListener('click',e=>{
       updateIconPreview(input);
     });
 
-    const moduleIcons=Array.isArray(sectionIcons.percorsoModules) ? sectionIcons.percorsoModules : [];
+    const moduleIcons=sectionIcons.percorsoModules||sectionIcons.percorso?.modules||[];
     manualModuleIconInputs.forEach((input,idx)=>{
       const value=moduleIcons[idx] ? normalizeIconClass(moduleIcons[idx]) : '';
       input.value=value;
       updateIconPreview(input);
     });
 
-    const imageSnapshot=getCurrentImageSnapshot();
+    const imageSnapshot=data.image?getCurrentImageSnapshot():{};
     const imageData=data.image || {};
     if(manualImageSrc){
       manualImageSrc.value=imageData.src || imageSnapshot.src || '';
@@ -3071,8 +3089,7 @@ document.addEventListener('click',e=>{
     }
 
     if(manualMermaidTextarea){
-      const currentMermaid=document.getElementById('mermaidMap')?.textContent?.trim()||'';
-      manualMermaidTextarea.value=(data.mermaid||'') || currentMermaid;
+      manualMermaidTextarea.value=data.mermaid||'';
     }
 
     if(manualGlossaryList){
@@ -3145,6 +3162,7 @@ document.addEventListener('click',e=>{
     removeBtn.type='button';
     removeBtn.className='manual-btn text';
     removeBtn.dataset.action='remove-choice';
+    removeBtn.setAttribute('aria-label','Rimuovi risposta');
     removeBtn.innerHTML='<i class="fa-solid fa-trash"></i>';
     row.append(radio,input,removeBtn);
     container.appendChild(row);
@@ -3225,6 +3243,12 @@ document.addEventListener('click',e=>{
     item.__explainEditor=explainEditor;
   }
 
+  $('#editorJump').addEventListener('change',event=>{
+    const heading=document.getElementById(event.target.value);
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
+  });
   function openManualEditor(triggerBtn){
     if(!manualEditorDialog) return;
     manualEditorLastFocus = triggerBtn || document.activeElement || null;
@@ -3238,7 +3262,10 @@ document.addEventListener('click',e=>{
       manualEditorDialog.removeAttribute('hidden');
     }
     requestAnimationFrame(()=>{
-      const focusable=manualEditorDialog.querySelector('input, textarea, [contenteditable="true"]');
+      $('#editorJump').selectedIndex=0;
+      $('.manual-editor-body').scrollTop=0;
+      const focusable=manualEditorDialog.querySelector('[data-field="TITOLO_ARGOMENTO"] [contenteditable="true"]');
+      focusable.closest('details').open=true;
       if(focusable && typeof focusable.focus==='function'){ focusable.focus(); }
     });
   }
@@ -3259,7 +3286,8 @@ document.addEventListener('click',e=>{
   }
 
   function collectPlaceholderPayload(){
-    const out={};
+    const out={...lastIngestedData?.placeholders};
+    manualPlaceholderEditors.forEach((_,key)=>delete out[key]);
     manualPlaceholderEditors.forEach((editor,key)=>{
       const value=editor.getValue();
       if(value) out[key]=value;
@@ -3282,10 +3310,8 @@ document.addEventListener('click',e=>{
       const value=normalizeIconClass(input.value.trim());
       if(value) out[key]=value;
     });
-    const moduleValues=manualModuleIconInputs
-      .map(input=>normalizeIconClass(input.value.trim()))
-      .filter(Boolean);
-    if(moduleValues.length){
+    const moduleValues=manualModuleIconInputs.map(input=>normalizeIconClass(input.value.trim()));
+    if(moduleValues.some(Boolean)){
       out.percorsoModules=moduleValues;
     }
     return out;
@@ -3321,8 +3347,8 @@ document.addEventListener('click',e=>{
         const radio=row.querySelector('input[type="radio"]');
         if(radio?.checked) correctIndex=idx;
       });
-      if(!question || !choices.length) return;
-      const entry={q:question,choices,correct:typeof correctIndex==='number'?correctIndex:0};
+      if(!question && !choices.length) return;
+      const entry={q:question,choices,correct:correctIndex};
       const hint=item.__hintEditor?.getValue()||'';
       const explain=item.__explainEditor?.getValue()||'';
       if(hint) entry.hint=hint;
@@ -3370,12 +3396,13 @@ document.addEventListener('click',e=>{
     if(quiz.length) payload.quiz=quiz;
 
     try{
-      ingestData(payload);
+      ingestData(payload,null,true);
+      unsaved=true;
       if(typeof announce==='function') announce('Contenuti aggiornati manualmente.');
       closeManualEditor('confirm');
     }catch(err){
       console.error('Errore durante l\'aggiornamento manuale dei contenuti', err);
-      alert('Impossibile applicare i contenuti. Controlla i dati inseriti.');
+      alert(err.message);
     }
   }
 
@@ -3485,7 +3512,7 @@ document.addEventListener('click',e=>{
       if(raw && typeof raw==='object' && !Array.isArray(raw)){
         if(raw.icon) iconClass=sanitizeClasses(raw.icon);
         if(Array.isArray(raw.modules)){
-          modules=raw.modules.map(sanitizeClasses).filter(Boolean);
+          modules=raw.modules.map(sanitizeClasses);
         }
       }else{
         iconClass=sanitizeClasses(raw);
@@ -3510,7 +3537,7 @@ document.addEventListener('click',e=>{
     });
 
     if(Array.isArray(icons.percorsoModules)){
-      const sanitized=icons.percorsoModules.map(sanitizeClasses).filter(Boolean);
+      const sanitized=icons.percorsoModules.map(sanitizeClasses);
       if(sanitized.length){
         moduleClasses.splice(0,moduleClasses.length,...sanitized);
       }
@@ -3605,7 +3632,10 @@ document.addEventListener('click',e=>{
     if(inlineHolder){
       inlineHolder.innerHTML = '';
       if(hasInline){
-        inlineHolder.innerHTML = inlineSvg;
+        const illustration=new Image();
+        illustration.src='data:image/svg+xml,'+encodeURIComponent(inlineSvg);
+        illustration.alt=inlineAlt||alt||'Illustrazione vettoriale';
+        inlineHolder.append(illustration);
         inlineHolder.hidden = false;
         inlineHolder.removeAttribute('aria-hidden');
         inlineHolder.setAttribute('role','img');
@@ -3681,17 +3711,32 @@ document.addEventListener('click',e=>{
       if(wrapper.hidden) wrapper.hidden = false;
     }
   });
-  ensure('applyMermaid', function(diagram){
-    const el = document.getElementById('mermaidMap');
-    if(!el) return;
-    el.textContent = diagram || '';
-    if(window.mermaid){
-      try{
-        el.removeAttribute('data-processed');
-        mermaid.run({nodes:[el]});
-      }catch(e){ console.warn(e); }
+  async function drawDiagram(source,preview){
+    const target=$('#mermaidMap');
+    if(!source) return;
+    if(preview?.startsWith('data:image/svg+xml,')){
+      const image=new Image();
+      image.src=preview;
+      image.alt='Diagramma della lezione';
+      target.replaceChildren(image);
+      return;
     }
+    target.textContent=source;
+    if(!window.mermaid)return;
+    try{
+      const {svg}=await mermaid.render('diagram'+(++diagramSeq),source);
+      if(!target.isConnected)return;
+      target.innerHTML=svg;
+    }catch{
+      target.textContent='Diagramma non disponibile. Controlla la sintassi Mermaid.\n'+source;
+    }
+  }
+  let diagramSeq=0;
+  let unsaved=false;
+  window.addEventListener('beforeunload',event=>{
+    if(unsaved){event.preventDefault();event.returnValue=true;}
   });
+  let diagramReady=Promise.resolve();
   ensure('applyGlossary', function(entries){
     if(!Array.isArray(entries)||!entries.length) return;
     const dl = document.querySelector('#glossario dl'); if(!dl) return;
@@ -3710,138 +3755,177 @@ document.addEventListener('click',e=>{
     return String(s).replace(/[&<>"']/g, m=>map[m]);
   });
 
-  function applyGlobalPlaceholders(map){
-    if(!map || !Object.keys(map).length) return;
-    if(document.title) document.title = replaceInString(document.title, map);
-    const metaDesc=document.querySelector('meta[name="description"]');
-    if(metaDesc?.content) metaDesc.content = replaceInString(metaDesc.content, map);
-
-    const ATTRS=['title','alt','aria-label','placeholder','value','role'];
-    const walker=document.createTreeWalker(document.documentElement, NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT, {
-      acceptNode(node){
-        if(node.nodeType===Node.ELEMENT_NODE){
-          const t=node.tagName;
-          if(t==='SCRIPT'||t==='STYLE') return NodeFilter.FILTER_REJECT;
-        }
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    const textNodes=[];
-    const elementNodes=[];
-    let cursor=walker.currentNode;
-    while(cursor){
-      if(cursor.nodeType===Node.TEXT_NODE){
-        textNodes.push(cursor);
-      }else if(cursor.nodeType===Node.ELEMENT_NODE){
-        elementNodes.push(cursor);
-      }
-      cursor=walker.nextNode();
-    }
-
-    textNodes.forEach(node=>{
-      if(!node.isConnected) return;
-      const original=node.nodeValue;
-      const replaced=replaceInString(original, map);
-      if(replaced===original) return;
-      if(/<\/?[a-zA-Z]/.test(replaced)){
-        const parent=node.parentNode;
-        if(!parent){
-          node.nodeValue=replaced;
-          return;
-        }
-        const sanitized=sanitizeAllowedHTML(replaced);
-        const range=document.createRange();
-        range.selectNode(parent);
-        const fragment=range.createContextualFragment(sanitized);
-        parent.replaceChild(fragment, node);
-        range.detach?.();
-      }else{
-        node.nodeValue=replaced;
-      }
-    });
-
-    elementNodes.forEach(el=>{
-      if(!el.isConnected) return;
-      for(const a of ATTRS){
-        if(el.hasAttribute(a)){
-          const v=el.getAttribute(a);
-          const nv=replaceInString(v, map);
-          if(nv!==v) el.setAttribute(a,nv);
-        }
-      }
-      Array.from(el.attributes).forEach(({name,value})=>{
-        if(name.startsWith('data-')){
-          const nv=replaceInString(value,map);
-          if(nv!==value) el.setAttribute(name,nv);
-        }
+  // Porta il formato breve dell'articolo e quello completo allo stesso schema.
+  const record=v=>v && typeof v==='object' && !Array.isArray(v);
+  const filled=v=>typeof v==='string' && v.trim().length>0;
+  function normalizeLesson(input){
+    if(!record(input))throw new Error('Il file deve contenere una lezione JSON.');
+    const data=JSON.parse(JSON.stringify(input));
+    if('titolo' in data && !data.placeholders){
+      const {titolo,descrizione,obiettivi,prerequisiti,sezioni=[],immagine,attivita={}}=data;
+      if(!Array.isArray(sezioni)||!sezioni.every(record)||!record(attivita))
+        throw new Error('Controlla le sezioni e le attività della lezione.');
+      const join=v=>Array.isArray(v)?v.join(' · '):v;
+      const ph={TITOLO_ARGOMENTO:titolo,SCOP0_IN_2_RIGHE:join(obiettivi),
+        UTILITÀ_IN_2_RIGHE:descrizione,PRIMA_DI_INIZIARE:join(prerequisiti)};
+      sezioni.forEach((section,i)=>{
+        const id='MODULO_'+(i+1)+'_';
+        ph[id+'TITOLO']=section.titolo;
+        ph[id+'DEFINIZIONE']=section.testo;
+        ph[id+'RISCRITTURA_SEMPLICE']=section.semplificato;
+        ph[id+'APPROFONDIMENTO']=section.approfondimento;
       });
+      if(immagine)data.image={src:immagine.src,ALT:immagine.alt,caption:immagine.didascalia};
+      ['A','B','C'].forEach((letter,i)=>ph['STEP_'+letter]=attivita.step?.[i]);
+      ph.AIUTO_1=attivita.aiuti?.[0];
+      ph.AIUTO_2=attivita.aiuti?.[1];
+      data.placeholders=Object.fromEntries(Object.entries(ph).filter(([,v])=>v!=null));
+      for(const field of ['titolo','descrizione','obiettivi','prerequisiti','sezioni','immagine','attivita'])delete data[field];
+    }
+    const ph=data.placeholders;
+    if(!record(ph)||!filled(ph.TITOLO_ARGOMENTO)||!toPlainText(ph.TITOLO_ARGOMENTO).trim())
+      throw new Error('Inserisci il titolo della lezione nel campo Titolo o in placeholders.TITOLO_ARGOMENTO.');
+    if(Object.values(ph).some(v=>typeof v!=='string'))throw new Error('I segnaposto devono contenere testo.');
+    for(const field of ['image','sectionTitles','sectionIcons']){
+      if(data[field]!=null&&!record(data[field]))throw new Error('Controlla il blocco '+field+'.');
+    }
+    if(data.mermaid!=null && typeof data.mermaid!=='string')throw new Error('La mappa Mermaid deve essere un testo.');
+    if(Object.values(data.sectionTitles||{}).some(v=>typeof v!=='string'))
+      throw new Error('I titoli delle sezioni devono essere testi.');
+    if(data.image){
+      const {src,creditUrl,creditLabel}=data.image;
+      if((src&&!isSafeUrl(src,{allowDataImage:true}))||(creditUrl&&!isSafeHref(creditUrl))||
+          (creditLabel && typeof creditLabel!=='string'))throw new Error('Controlla i collegamenti e la fonte dell’immagine.');
+    }
+    data.quiz??=[];
+    data.glossario??=[];
+    if(!Array.isArray(data.quiz)||!Array.isArray(data.glossario))throw new Error('Quiz e glossario devono essere elenchi.');
+    data.quiz.forEach((q,i)=>{
+      if(!record(q)||!filled(q.q)||!Array.isArray(q.choices)||q.choices.length<2||!q.choices.every(filled)||
+        !Number.isInteger(q.correct)||q.correct<0||q.correct>=q.choices.length)
+        throw new Error('Domanda '+(i+1)+'. Inserisci il testo, almeno due opzioni e una risposta corretta valida.');
     });
-
-    call('instrumentWords', content);
-    call('annotateKeywordWords');
-    call('buildGlossary');
-    call('applyPrefs');
-    call('renderQuizList');
-    if(window.mermaid){ try{ mermaid.run(); }catch(_){} }
+    data.glossario=data.glossario.map((item,i)=>{
+      const term=item?.term??item?.termine,def=item?.def??item?.definizione;
+      if(!filled(term)||!filled(def))throw new Error('Glossario, voce '+(i+1)+'. Servono termine e definizione.');
+      return {term,def};
+    });
+    return data;
   }
 
-  // --- Ingestione dati comune ---
-  function ingestData(data){
-    if(data && typeof data==='object'){
-      try{
-        lastIngestedData = typeof structuredClone==='function'
-          ? structuredClone(data)
-          : JSON.parse(JSON.stringify(data));
-      }catch(err){
-        console.warn('Impossibile clonare i dati importati in modo profondo.', err);
-        try{ lastIngestedData = JSON.parse(JSON.stringify(data)); }
-        catch(_){ lastIngestedData = data; }
+  function showSection(id,available){
+    const section=document.getElementById(id);
+    section.hidden=!available;
+    section.toggleAttribute('data-available',!!available);
+    $('#toc a[href="#'+id+'"]').parentElement.hidden=!available;
+  }
+
+  function fillLesson(data){
+    const ph={...data.placeholders};
+    ph.PRIMA_DI_INIZIARE_SEMPLIFICATA||=ph.PRIMA_DI_INIZIARE;
+    ph.ISTRUZIONI_QUIZ||='Scegli una risposta e controlla la spiegazione.';
+    ph.ISTRUZIONI_COMPITO||='Seleziona i passaggi in ordine.';
+    const notices=$$('#orientamento .notice');
+    notices[0].hidden=!ph.SCOP0_IN_2_RIGHE;
+    notices[1].hidden=!ph.UTILITÀ_IN_2_RIGHE;
+    $('.prestart').hidden=!ph.PRIMA_DI_INIZIARE;
+    showSection('immagine',data.image?.src||data.image?.inlineSvg);
+    showSection('quiz',data.quiz.length);
+    showSection('glossario',data.glossario.length);
+    showSection('schema',filled(data.mermaid));
+    showSection('primer',ph.DEFINIZIONE_OPERATIVA||ph.ESEMPIO_PULITO);
+    showSection('attivita',ph.STEP_A&&ph.STEP_B&&ph.STEP_C);
+    showSection('docente',Object.keys(ph).some(k=>/^(CRITERIO_|VARIANTE_)/.test(k)&&ph[k]));
+    $('#tbDoc').hidden=!$('#docente').hasAttribute('data-available');
+    const items=$$('.microqa .item');
+    items[0].hidden=!(ph.DOMANDA_RIATTIVAZIONE_1&&ph.OPZIONE_A&&ph.OPZIONE_B);
+    items[1].hidden=!ph.DOMANDA_RIATTIVAZIONE_2;
+    $('.sticky-note').hidden=!(ph.FALSO_AMICO_1||ph.FALSO_AMICO_2);
+    showSection('attivazione',items.some(item=>!item.hidden)||!$('.sticky-note').hidden);
+    const modules=$$('#percorso .concept');
+    for(let i=4;ph['MODULO_'+i+'_TITOLO'];i++){
+      const module=modules[0].cloneNode(true);
+      module.innerHTML=module.innerHTML.replaceAll('MODULO_1_','MODULO_'+i+'_');
+      module.querySelector('.concept-icon').textContent=i;
+      $('#percorso').append(module);
+      modules.push(module);
+    }
+    modules.forEach((module,i)=>{
+      const id='MODULO_'+(i+1)+'_';
+      module.hidden=!ph[id+'TITOLO']&&!ph[id+'DEFINIZIONE'];
+      ph[id+'TITOLO_SEMPLIFICATO']||=ph[id+'TITOLO'];
+      ph[id+'RISCRITTURA_SEMPLICE']||=ph[id+'DEFINIZIONE'];
+    });
+    showSection('percorso',modules.some(module=>!module.hidden));
+
+    // Solo i nodi del modello contengono segnaposto. I valori inseriti non vengono reinterpretati.
+    const walker=document.createTreeWalker(content,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode())if(PLACEHOLDER_REGEX.test(walker.currentNode.data))nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const key=node.data.match(/\[([A-ZÀ-Ü0-9_]+)/)?.[1];
+      if(!ph[key]){
+        const parent=node.parentElement;
+        if(parent.matches('p,li,button'))parent.hidden=true;
+        if(parent.closest('details')&&parent.matches('p'))parent.closest('details').hidden=true;
       }
-    }else{
-      lastIngestedData=null;
+      const fragment=document.createElement('template');
+      fragment.innerHTML=toSafeHTML(replaceInString(node.data,ph));
+      node.replaceWith(fragment.content);
+    });
+    $$('#taskOrder [data-step]').forEach(b=>b.dataset.step=b.textContent.trim());
+    document.title=toPlainText(ph.TITOLO_ARGOMENTO);
+    call('applySectionIcons',data.sectionIcons);
+    call('applySectionTitles',data.sectionTitles);
+    if(data.image)call('applyImage',{ALT:ph.ALT_IMMAGINE,caption:ph.DIDASCALIA_IMMAGINE,...data.image});
+    ['Suggerimento 1','Suggerimento 2','Mostra soluzione'].forEach((label,i)=>{
+      const button=$('#btnHelp'+(i+1));
+      button.replaceChildren(button.querySelector('i'),document.createTextNode(' '+label));
+    });
+    $('#glossario dl').replaceChildren();
+    call('applyGlossary',data.glossario);
+    $('#mermaidMap').replaceChildren();
+  }
+
+  function ingestData(input,preview,editing=false){
+    const data=normalizeLesson(input);
+    if(unsaved&&!editing&&!confirm('Aprendo un’altra lezione perderai le modifiche non salvate. Continuare?')){
+      throw new Error('Apertura annullata. Salva il JSON della lezione corrente.');
     }
-    const payload=(data && typeof data==='object') ? data : {};
-    const ph=payload.placeholders||{};
-    applyGlobalPlaceholders(ph);
-    call('applySectionIcons', payload.sectionIcons||null);
-    call('applySectionTitles', payload.sectionTitles||null);
-    if(payload.image){
-      const img=Object.assign({}, payload.image);
-      if(!img.ALT && ph?.ALT_IMMAGINE) img.ALT=ph.ALT_IMMAGINE;
-      if(!img.caption && ph?.DIDASCALIA_IMMAGINE) img.caption=ph.DIDASCALIA_IMMAGINE;
-      call('applyImage', img);
-    }
-    if(payload.mermaid) call('applyMermaid', payload.mermaid);
-    if(Array.isArray(payload.glossario)) call('applyGlossary', payload.glossario);
-    if(Array.isArray(payload.quiz)){
-      quizData.length=0;
-      payload.quiz.forEach(q=>quizData.push({q:q.q,choices:q.choices,correct:q.correct,hint:q.hint||'',explain:q.explain||''}));
-      call('renderQuizList');
-      if(quizData.length>0){
-        const nextIndex = (qi>=0 && qi<quizData.length) ? qi : 0;
-        quizIntroSpoken=false;
-        attempts=0;
-        if(btnNext) btnNext.disabled=true;
-        if(btnHint) btnHint.style.display='none';
-        if(btnShowSolution) btnShowSolution.style.display='none';
-        resetQuizFeedback();
-        if(typeof announce==='function'){ announce(`Domanda ${nextIndex+1}/${quizData.length}`); }
-        setActiveQuestion(nextIndex);
-      }else{
-        qi=0;
-        attempts=0;
-        resetQuizFeedback();
-        if(btnNext) btnNext.disabled=true;
-        if(btnHint) btnHint.style.display='none';
-        if(btnShowSolution) btnShowSolution.style.display='none';
-      }
-    }
+    unsaved=false;
+    stopTTS(true);
+    hideKwPopover();
+    obs.disconnect();
+    state.karaoke=false;
+    karaokeBundle=null;
+    lastIngestedData=data;
+    content.replaceChildren(...template.querySelector('#content').cloneNode(true).childNodes);
+    $('#toc').replaceChildren(...template.querySelector('#toc').cloneNode(true).childNodes);
+    fillLesson(data);
+    bindMicroQuiz();
+    bindGuidedTask();
     initGuidedTask();
+    bindQuiz();
+    quizData.splice(0,quizData.length,...data.quiz);
+    qi=0; attempts=0; quizIntroSpoken=false;
+    buildGlossary();
+    instrumentWords(content);
+    annotateKeywordWords();
+    renderQuizList();
+    if(quizData.length)setActiveQuestion(0,false);
+    $('#start').hidden=true;
+    app.hidden=false;
+    $('#tbExport').disabled=$('#tbSaveJson').disabled=false;
+    applyPrefs();
+    STEPS=stepOrder.filter(id=>!document.getElementById(id).hidden);
+    setStepById('orientamento');
+    STEPS.forEach(id=>obs.observe(document.getElementById(id)));
+    diagramReady=drawDiagram(data.mermaid,preview);
+    window.scrollTo(0,0);
+    announce('Lezione aperta. '+document.title);
   }
-  ensure('ingestData', ingestData);
-  if(typeof window!=='undefined') window.ingestData=ingestData;
+  window.ingestData=ingestData;
 
-  initGuidedTask();
 
   // --- Toolbar: aggiungi pulsanti Import/Incolla/Export in modo non intrusivo ---
   function ensureToolbarButtons(){
@@ -3939,10 +4023,10 @@ document.addEventListener('click',e=>{
       file.addEventListener('change', async (e)=>{
         const f=e.target.files?.[0]; if(!f) return;
         try{
-          const data = JSON.parse(await f.text());
+          const data = JSON.parse((await f.text()).replace(/^\uFEFF/,''));
           ingestData(data);
           (window.announce||console.log)('Contenuti importati.');
-        }catch(err){ console.error(err); alert('Errore: JSON non valido.'); }
+        }catch(err){alert(err instanceof SyntaxError?'JSON non valido. Controlla la sintassi.':err.message);}
         finally{ e.target.value=''; }
       });
       file.dataset.listenerAttached='true';
@@ -3959,148 +4043,88 @@ document.addEventListener('click',e=>{
     manualBtn?.addEventListener('click', (event)=>{
       event.preventDefault();
       if(typeof openManualEditor==='function'){
-        openManualEditor(manualBtn);
+        openManualEditor(settingsBtn);
       }
       closeMenu(true);
     });
 
-    exportBtn?.addEventListener('click', (event)=>{
-      event.preventDefault();
-      closeMenu(true);
-      const clonedRoot=document.documentElement.cloneNode(true);
-
-      if(lastIngestedData){
-        const placeholders=lastIngestedData.placeholders||{};
-        const scriptCloseRe=new RegExp('</'+'script>','gi');
-        const scripts=Array.from(clonedRoot.querySelectorAll('script'));
-        if(Object.keys(placeholders).length){
-          const scriptSafePlaceholders={};
-          for(const [key,value] of Object.entries(placeholders)){
-            const escaped=escapeForJsLiteral(value);
-            if(typeof escaped==='string'){
-              scriptSafePlaceholders[key]=escaped;
-            }
-          }
-          if(Object.keys(scriptSafePlaceholders).length){
-            scripts.forEach(scr=>{
-              if(scr.textContent){
-                scr.textContent=replaceInString(scr.textContent, scriptSafePlaceholders);
-              }
-            });
-          }
-        }
-
-        if(Array.isArray(lastIngestedData.quiz) && lastIngestedData.quiz.length){
-          const quizScript=scripts.find(scr=>scr.textContent && scr.textContent.includes('const quizData='));
-          if(quizScript){
-            const quizJson=JSON.stringify(lastIngestedData.quiz, null, 2).replace(scriptCloseRe,'<\\/script>');
-            quizScript.textContent = quizScript.textContent.replace(/const\s+quizData\s*=\s*\[[\s\S]*?\];/, `const quizData=${quizJson};`);
-          }
-        }
-
-        const bodyClone=clonedRoot.querySelector('body');
-        if(bodyClone){
-          const dataJson=JSON.stringify(lastIngestedData).replace(scriptCloseRe,'<\\/script>');
-          const bootstrap=document.createElement('script');
-          bootstrap.type='text/javascript';
-          bootstrap.textContent=`(function(){
-  window.__EXPORTED_DATA__ = ${dataJson};
-  window.addEventListener('DOMContentLoaded', function(){
-    try{
-      if(window.__EXPORTED_DATA__ && typeof window.ingestData==='function'){
-        window.ingestData(window.__EXPORTED_DATA__);
-      }
-    }catch(err){
-      console.error('Ripristino dati esportati fallito', err);
+    function download(name,text,type){
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+      link.download=name;
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),1000);
     }
-  }, {once:true});
-})();`;
-          bodyClone.appendChild(bootstrap);
+    const filename=()=>document.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,100)||'lezione';
+    $('#tbSaveJson').addEventListener('click',()=>{
+      closeMenu(true);
+      download(filename()+'.json',JSON.stringify(lastIngestedData,null,2),'application/json');
+      unsaved=false;
+    });
+    exportBtn.addEventListener('click',async ()=>{
+      closeMenu(true);
+      const lesson=lastIngestedData;
+      await diagramReady;
+      if(lesson!==lastIngestedData)return;
+      const svg=$('#mermaidMap svg');
+      const preview=svg?'data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)):
+        $('#mermaidMap img')?.src;
+      const root=template.cloneNode(true);
+      root.querySelector('#examplesData')?.remove();
+      root.querySelector('#lessonData').textContent=JSON.stringify({lesson,preview}).replaceAll('<','\\u003c');
+      root.querySelector('body').append($('#author').cloneNode(true));
+      download(filename()+'.html','<!doctype html>\n'+root.outerHTML,'text/html');
+      unsaved=false;
+    });
+
+    $('#tbNew').addEventListener('click',()=>{
+      closeMenu(true);
+      if(unsaved&&!confirm('Aprendo una nuova lezione perderai le modifiche non salvate. Continuare?'))return;
+      unsaved=false;
+      stopTTS(true);
+      lastIngestedData=null;
+      app.hidden=true;
+      $('#start').hidden=false;
+      $('#tbExport').disabled=$('#tbSaveJson').disabled=true;
+      document.title='PageLayout · Lezioni inclusive';
+      window.scrollTo(0,0);
+      $('#createLesson').focus();
+    });
+    $('#openLesson').onclick=()=>file.click();
+    $('#createLesson').onclick=e=>openManualEditor(e.currentTarget);
+    $('#pasteLesson').onclick=e=>openImportDialog(e.currentTarget);
+    async function example(fileName,saveAs){
+      closeMenu(true);
+      try{
+        const bundled=document.getElementById('examplesData');
+        let data;
+        if(bundled)data=JSON.parse(bundled.textContent)[fileName];
+        else{
+          const source=location.protocol==='file:'?'https://vitopalumbopodcast.github.io/PageLayout/':'./';
+          const response=await fetch(source+fileName);
+          if(!response.ok)throw new Error('Esempio non trovato.');
+          data=await response.json();
         }
-      }
-
-      const html = '<!DOCTYPE html>' + clonedRoot.outerHTML;
-      const blob = new Blob([html], {type:'text/html;charset=utf-8'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download=(document.title||'lezione')+'.html';
-      document.body.appendChild(a); a.click();
-      setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },0);
-    });
-
-    if(downloadBtn){ downloadBtn.dataset.bindDownload='true'; }
-    if(exampleDemoBtn){ exampleDemoBtn.dataset.bindDownload='true'; }
-
-    downloadBtn?.addEventListener('click', async (event)=>{
-      event.preventDefault();
-      closeMenu(true);
-      try{
-        const response=await fetch('demo-contenuti-emozioni.json', {cache:'no-store'});
-        if(!response.ok) throw new Error('HTTP '+response.status);
-        const blob=await response.blob();
-        const url=URL.createObjectURL(blob);
-        const a=document.createElement('a');
-        a.href=url;
-        a.download='modello-contenuti.json';
-        document.body.appendChild(a); a.click();
-        setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },0);
-      }catch(err){
-        console.error('Scarica modello JSON fallito', err);
-        alert('Impossibile scaricare il modello JSON.');
-      }
-    });
-
-    exampleDemoBtn?.addEventListener('click', async (event)=>{
-      event.preventDefault();
-      closeMenu(true);
-      try{
-        const response=await fetch('demo-crisi-repubblicana.json', {cache:'no-store'});
-        if(!response.ok) throw new Error('HTTP '+response.status);
-        const blob=await response.blob();
-        const url=URL.createObjectURL(blob);
-        const a=document.createElement('a');
-        a.href=url;
-        a.download='demo-crisi-repubblicana.json';
-        document.body.appendChild(a); a.click();
-        setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },0);
-      }catch(err){
-        console.error('Scarica JSON di esempio fallito', err);
-        alert('Impossibile scaricare il JSON di esempio.');
-      }
-    });
+        if(saveAs)download(saveAs,JSON.stringify(data,null,2),'application/json');
+        else ingestData(data);
+      }catch(err){alert('Esempio non disponibile. Puoi aprire un file JSON dal dispositivo. '+err.message);}
+    }
+    downloadBtn.onclick=()=>example('demo-contenuti-emozioni.json','modello-contenuti.json');
+    exampleDemoBtn.onclick=()=>example('demo-crisi-repubblicana.json','demo-crisi-repubblicana.json');
+    $$('[data-example]').forEach(button=>button.onclick=()=>example(button.dataset.example));
+    const more=$('#moreTools');
+    more.onclick=()=>more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'));
+    if(lessonSource){
+      const {lesson,preview}=JSON.parse(lessonSource);
+      ingestData(lesson,preview);
+    }
   }
+  document.addEventListener('DOMContentLoaded',ensureToolbarButtons);
 
-  document.addEventListener('DOMContentLoaded', ensureToolbarButtons);
-  function setupStaticDownloadTrigger(id, href, filename, fallbackTitle){
-    document.addEventListener('DOMContentLoaded', function(){
-      const trigger=document.getElementById(id);
-      if(!trigger || trigger.dataset.bindDownload==='true') return;
-      trigger.dataset.bindDownload='true';
-      if(fallbackTitle && !trigger.getAttribute('title')){
-        trigger.setAttribute('title', fallbackTitle);
-      }
-      if(trigger.tagName==='A'){
-        trigger.setAttribute('href', href);
-        trigger.setAttribute('download', filename);
-      }else{
-        trigger.addEventListener('click', function(){
-          const link=document.createElement('a');
-          link.href=href;
-          link.download=filename;
-          link.hidden=true;
-          document.body.appendChild(link);
-          link.click();
-          setTimeout(()=>link.remove(),0);
-        });
-      }
-    });
-  }
-  setupStaticDownloadTrigger('tbDownloadTemplate','modello-import.json','modello-import.json','[TOOLTIP_MODELLO]');
-  setupStaticDownloadTrigger('tbDownloadExample','demo-crisi-repubblicana.json','demo-crisi-repubblicana.json','[TOOLTIP_SCARICA_DEMO_JSON]');
 })();
 </script>
 <!-- ==== /UPGRADE PACK ==== -->
-<input id="contentFile" type="file" accept=".json,application/json" hidden>
+
 
 </body>
 </html>
